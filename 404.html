@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   GitHub Pages serves this file for any missing URL, at any depth (e.g. /a/b/missing).
-  Styles and the logo are inline; fonts and links are absolute from the site root (/),
+  Styles are inline; fonts and links are absolute from the site root (/),
   so they resolve from any depth on https://papanov.dev/.
 -->
 <html lang="en">
@@ -10,6 +10,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found — Papa NOV</title>
 <meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   @font-face { font-family: "Noto Serif Display"; src: url("/fonts/noto-serif-display-400.woff2") format("woff2"); font-display: swap; }
   @font-face { font-family: "Noto Serif"; src: url("/fonts/noto-serif-400.woff2") format("woff2"); font-display: swap; }
@@ -24,7 +27,6 @@
   header { display: flex; align-items: center; gap: 12px; padding: 22px clamp(20px, 5vw, 64px); border-bottom: 1px solid var(--rule); }
   .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none;
            font: 400 1.4rem/1 "Noto Serif Display", "Noto Serif", Georgia, serif; }
-  .mark { display: grid; place-items: center; width: 40px; height: 40px; background: #1b2326; }
   main { flex: 1; max-width: 1200px; width: 100%; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px) 88px; }
   .head { display: grid; grid-template-columns: minmax(120px, 220px) 1fr; gap: 24px 48px; border-top: 1px solid var(--ink); padding-top: 28px; }
   .num { font: 400 clamp(4rem, 9vw, 7.5rem)/.8 "Noto Serif Display", "Noto Serif", Georgia, serif; color: var(--accent); }
@@ -50,7 +52,6 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <a class="brand" href="/" aria-label="Papa NOV — home">
-    <span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><rect x="6" y="18" width="9" height="22" fill="#c8e6a0"/><rect x="19.5" y="12" width="9" height="28" fill="#c8e6a0"/><rect x="33" y="6" width="9" height="34" fill="#c8e6a0"/></svg></span>
     <span>Papa NOV</span>
   </a>
 </header>
@@ -63,7 +64,7 @@
       <p class="deck">The address may be mistyped, or the page has moved. Try one of these instead:</p>
       <ul class="links">
         <li><a class="btn btn--ink" href="/">Home</a></li>
-        <li><a class="btn btn--line" href="/#products">Humagen</a></li>
+        <li><a class="btn btn--line" href="/humagen/">Humagen</a></li>
         <li><a class="btn btn--line" href="/#water-lab">Water Lab</a></li>
         <li><a class="btn btn--line" href="/contact.html">Contact</a></li>
       </ul>

@@ -1,0 +1,317 @@
+<!doctype html>
+<!--
+  Papa NOV — studio site (static, GitHub Pages). No build step, no CDN, no trackers.
+  Links that are still placeholders (GitHub, donations, news, domain, demo URL) are listed
+  in CONFIG.md together with a one-line command to replace each of them in every page.
+-->
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humagen — Procedural Characters for Unity | Papa NOV</title>
+<meta name="description" content="Free, open-source character generator for Unity. Describe a character in words, an AI assistant writes the JSON preset, Humagen builds it. Three real examples.">
+<link rel="canonical" href="https://papanov.dev/humagen/">
+<meta name="theme-color" content="#1c1a17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Papa NOV">
+<meta property="og:title" content="Humagen — Procedural Characters for Unity">
+<meta property="og:description" content="Describe a character in words, an AI assistant writes the preset, Humagen builds it. Free and open source.">
+<meta property="og:url" content="https://papanov.dev/humagen/">
+<meta property="og:image" content="https://papanov.dev/assets/og-humagen.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three Humagen characters built from AI-written presets: an old fisherman, a young diver and a security guard.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/noto-serif-display-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.className = 'js';</script>
+<script src="../assets/site.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Humagen",
+ "url": "https://papanov.dev/humagen/",
+ "description": "Free, open-source procedural character generator for Unity: clothed adult characters from height, BMI, face fields and garment IDs, stored as JSON presets.",
+ "applicationCategory": "DeveloperApplication",
+ "applicationSubCategory": "Unity package",
+ "operatingSystem": "Linux (tested); Windows, macOS (binaries included, untested); desktop browser (WebGL demo)",
+ "softwareRequirements": "Unity 6000.3.29f1 or later 6000.x; Built-in Render Pipeline or URP 17.3",
+ "license": "https://spdx.org/licenses/GPL-3.0-only.html",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "downloadUrl": "https://github.com/kirill01212/humagen",
+ "screenshot": [
+  "https://papanov.dev/assets/p2c-fisherman.webp",
+  "https://papanov.dev/assets/p2c-diver.webp",
+  "https://papanov.dev/assets/p2c-guard.webp"
+ ],
+ "publisher": {
+  "@type": "Organization",
+  "name": "Papa NOV",
+  "url": "https://papanov.dev/",
+  "email": "hello@papanov.dev"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is Humagen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A free, open-source character generator for Unity. It builds clothed adult characters from body measurements (height 1.50–1.95 m, BMI 17–36, muscle, frame), a face description and a list of garments — in the Unity Editor or at runtime."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need to know how character generation works?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. A character is a JSON preset with three parts: build (body and face), outfit (garment IDs) and detail. You can edit it by hand, save one from the Humagen window, or let an AI coding assistant write it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Humagen include an AI model or call an AI service?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Humagen has no AI inside and makes no network requests. The assistant in the examples is an ordinary AI coding assistant that writes the JSON; Humagen only reads the preset and builds the character."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens if the assistant writes a wrong value?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "CharacterPreset.FromJson range-checks every field it reads — height 1.50–1.95 m, BMI 17–36, face values, known garment IDs, one garment per slot — and throws an exception naming the problem instead of building a broken mesh. Field names must match exactly: an unknown key is ignored and a missing one becomes 0, so start the assistant from a saved preset."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which clothes can a preset use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "18 garments, for example shore-long, cargo-shorts, orange-pfd, dive-full, wood-coat, wood-pants, plate-carrier and deck-shoes, combined freely with one garment per slot. There are also 7 ready outfits: Everyday, Field, Dive, Utility, Layered, Thermal and Base (body layer only). Each garment is cut and refitted to the body."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Humagen free for commercial games?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, if your game's source is released under the GPL: Humagen is free under GPL-3.0-only with an additional permission, including commercial use. A closed-source game, including one that only uses characters exported from Humagen, needs a commercial licence — write to hello@papanov.dev."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I try it without Unity?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, to explore it: the web demo runs in a desktop browser (about 170 MB on the first visit). Its Copy JSON and Paste JSON buttons work only inside the page, not with the system clipboard. To load your own or an assistant-written preset, use the Unity package: Load JSON in Window › Humagen, or CharacterPreset.FromJson."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body class="inner" id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a class="brand" href="../" aria-label="Papa NOV — home">
+    <span class="brand-name">Papa NOV</span>
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+    <span class="menu-icon" aria-hidden="true"><span></span></span>Menu
+  </button>
+  <nav class="site-nav" id="site-nav" aria-label="Primary">
+    <ul>
+      <li><a href="../#products">Products</a></li>
+      <li><a href="../#water-lab">Water Lab</a></li>
+      <li><a href="../#services">Services</a></li>
+      <li><a href="../#support">Support</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+      <li><a href="../#about">About</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="page">
+  <header class="hg-head">
+    <div>
+      <p class="eyebrow">Products · Unity package</p>
+      <h1>Humagen<span class="vh"> — </span><span class="h1-sub">Procedural Characters for Unity</span></h1>
+      <p class="deck">Clothed adult characters from height and BMI, in the Unity Editor or at runtime.</p>
+      <p class="meta">Free &amp; open source (GPL-3.0) · Unity 6000.3 · Built-in &amp; URP</p>
+      <div class="btn-row">
+        <a class="btn btn--ink" href="../demo/">Try in browser <span class="btn-note">~170&nbsp;MB</span></a>
+        <a class="btn btn--line" href="https://github.com/kirill01212/humagen">GitHub</a>
+        <a class="btn btn--line" href="#examples">Examples</a>
+      </div>
+    </div>
+    <figure>
+      <img src="../assets/ck-lineup.webp" width="1600" height="1067" fetchpriority="high"
+           alt="Four Humagen characters side by side on a grey studio backdrop: field camouflage, dive suit with life vest, field outfit and everyday clothes.">
+      <figcaption><span class="fig-label">Lineup</span> Four characters, one generator.</figcaption>
+    </figure>
+  </header>
+
+  <section class="hg-section" id="examples" aria-labelledby="examples-title">
+    <h2 id="examples-title">AI-written presets: from a sentence to a Unity character</h2>
+    <p class="lede">Three real examples. A request in plain words, the JSON preset an AI assistant wrote for it, and the character Humagen built from that preset.</p>
+    <ol class="hg-how">
+      <li><h3>Describe</h3><p>Write who you need, in your own words.</p></li>
+      <li><h3>The assistant writes the preset</h3><p>An AI coding assistant, given a saved preset as a template, turns the words into a Humagen JSON preset: body, face, outfit.</p></li>
+      <li><h3>Humagen builds it</h3><p><code>CharacterPreset.FromJson</code> range-checks the values, then <code>preset.Create()</code> builds the character.</p></li>
+    </ol>
+    <p class="p2c-honest">The presets were written by an AI coding assistant from the requests shown and loaded with <code>CharacterPreset.FromJson</code>, which range-checks the values before Humagen builds the character. Two of the three presets were revised once after a first render, as you would when iterating with an assistant; the JSON shown is the final version. The pictures are renders of these exact presets in the Humagen demo studio — not drawings, not retouched.</p>
+
+        <article class="hg-case" id="example-fisherman" aria-labelledby="h-fisherman">
+          <div class="hg-case-text">
+            <span class="case-num">Example 1</span>
+            <h3 id="h-fisherman">Old fisherman in a life jacket</h3>
+            <p class="p2c-label"><span class="n" aria-hidden="true">1</span>The request</p><blockquote class="p2c-prompt"><p>“An old fisherman in his late sixties: weathered face, short grey hair and a full grey beard, a bit heavy. Long-sleeve top, cargo shorts and an orange life jacket.”</p></blockquote><p class="p2c-label"><span class="n" aria-hidden="true">2</span>The preset</p><details class="p2c-json" open><summary>Preset written by the AI assistant · JSON, 20 lines</summary><pre class="code" tabindex="0" role="region" aria-label="Old fisherman in a life jacket: preset JSON"><code>{
+  &quot;build&quot;: {
+    &quot;Sex&quot;: 0.0,
+    &quot;Height&quot;: 1.72,
+    &quot;Mass&quot;: 84.0,
+    &quot;Muscle&quot;: 0.45,
+    &quot;Frame&quot;: 0.62,
+    &quot;Face&quot;: {
+      &quot;version&quot;: 1,
+      &quot;caucasian&quot;: 1.0, &quot;african&quot;: 0.0, &quot;asian&quot;: 0.0,
+      &quot;age&quot;: 0.88,
+      &quot;jaw&quot;: 0.3, &quot;square&quot;: 0.35, &quot;cheekHollow&quot;: 0.2,
+      &quot;nose&quot;: 0.35, &quot;brows&quot;: 0.3, &quot;eyeBag&quot;: 0.55, &quot;lips&quot;: -0.2,
+      &quot;hair&quot;: 0, &quot;beard&quot;: 3,
+      &quot;skinRGB&quot;: 14197882, &quot;hairRGB&quot;: 11053976, &quot;irisRGB&quot;: 5404547
+    }
+  },
+  &quot;outfit&quot;: [&quot;shore-long&quot;, &quot;cargo-shorts&quot;, &quot;orange-pfd&quot;, &quot;deck-shoes&quot;],
+  &quot;detail&quot;: 0
+}</code></pre><p class="p2c-key">hair 0 = Crop · beard 3 = Full · age 0.88 of 0…1 · colours are 0xRRGGBB written as integers</p></details><p class="p2c-label"><span class="n" aria-hidden="true">3</span>Humagen builds it</p><p class="p2c-result"><span class="p2c-ok">✓ FromJson passed</span> · 1.72 m · 84 kg · BMI 28.4 · shore-long, cargo-shorts, orange-pfd, deck-shoes</p>
+          </div>
+          <figure class="p2c-render"><img src="../assets/p2c-fisherman.webp" width="740" height="820" alt="Humagen render of the fisherman preset: an older, heavy-set man with short grey hair and a grey beard in a blue long-sleeve top, khaki cargo shorts and an orange life jacket, on a light grey studio backdrop."><figcaption><span class="fig-label">Fig. 1</span> Old fisherman in a life jacket — render of this preset, Humagen demo studio, no retouching.</figcaption></figure>
+        </article>
+
+        <article class="hg-case" id="example-diver" aria-labelledby="h-diver">
+          <div class="hg-case-text">
+            <span class="case-num">Example 2</span>
+            <h3 id="h-diver">Young diver in a wetsuit</h3>
+            <p class="p2c-label"><span class="n" aria-hidden="true">1</span>The request</p><blockquote class="p2c-prompt"><p>“A young, athletic woman diver in a full wetsuit, dark hair in a ponytail.”</p></blockquote><p class="p2c-label"><span class="n" aria-hidden="true">2</span>The preset</p><details class="p2c-json" open><summary>Preset written by the AI assistant · JSON, 19 lines</summary><pre class="code" tabindex="0" role="region" aria-label="Young diver in a wetsuit: preset JSON"><code>{
+  &quot;build&quot;: {
+    &quot;Sex&quot;: 1.0,
+    &quot;Height&quot;: 1.68,
+    &quot;Mass&quot;: 58.0,
+    &quot;Muscle&quot;: 0.7,
+    &quot;Frame&quot;: 0.4,
+    &quot;Face&quot;: {
+      &quot;version&quot;: 1,
+      &quot;caucasian&quot;: 0.6, &quot;african&quot;: 0.0, &quot;asian&quot;: 0.4,
+      &quot;age&quot;: 0.18,
+      &quot;cheekbones&quot;: 0.4, &quot;eyeSize&quot;: 0.2, &quot;lips&quot;: 0.2, &quot;jaw&quot;: -0.2,
+      &quot;hair&quot;: 3, &quot;beard&quot;: 0,
+      &quot;skinRGB&quot;: 14254200, &quot;hairRGB&quot;: 1906967, &quot;irisRGB&quot;: 5007386
+    }
+  },
+  &quot;outfit&quot;: [&quot;dive-full&quot;],
+  &quot;detail&quot;: 0
+}</code></pre><p class="p2c-key">hair 3 = Ponytail · beard 0 = Shaved · Sex 1.0 = female body blend · one garment: dive-full</p></details><p class="p2c-label"><span class="n" aria-hidden="true">3</span>Humagen builds it</p><p class="p2c-result"><span class="p2c-ok">✓ FromJson passed</span> · 1.68 m · 58 kg · BMI 20.5 · dive-full</p>
+          </div>
+          <figure class="p2c-render"><img src="../assets/p2c-diver.webp" width="740" height="820" loading="lazy" alt="Humagen render of the diver preset: a young athletic woman with dark hair in a ponytail, wearing a full-length teal and black wetsuit, on a light grey studio backdrop."><figcaption><span class="fig-label">Fig. 2</span> Young diver in a wetsuit — render of this preset, Humagen demo studio, no retouching.</figcaption></figure>
+        </article>
+
+        <article class="hg-case" id="example-guard" aria-labelledby="h-guard">
+          <div class="hg-case-text">
+            <span class="case-num">Example 3</span>
+            <h3 id="h-guard">Security guard in camouflage and a plate carrier</h3>
+            <p class="p2c-label"><span class="n" aria-hidden="true">1</span>The request</p><blockquote class="p2c-prompt"><p>“A security guard in his thirties with a solid build and stubble. Camouflage jacket and trousers with a plate carrier on top.”</p></blockquote><p class="p2c-label"><span class="n" aria-hidden="true">2</span>The preset</p><details class="p2c-json" open><summary>Preset written by the AI assistant · JSON, 19 lines</summary><pre class="code" tabindex="0" role="region" aria-label="Security guard in camouflage and a plate carrier: preset JSON"><code>{
+  &quot;build&quot;: {
+    &quot;Sex&quot;: 0.0,
+    &quot;Height&quot;: 1.82,
+    &quot;Mass&quot;: 92.0,
+    &quot;Muscle&quot;: 0.7,
+    &quot;Frame&quot;: 0.7,
+    &quot;Face&quot;: {
+      &quot;version&quot;: 1,
+      &quot;caucasian&quot;: 0.2, &quot;african&quot;: 0.8, &quot;asian&quot;: 0.0,
+      &quot;age&quot;: 0.4,
+      &quot;jaw&quot;: 0.5, &quot;square&quot;: 0.5, &quot;browDepth&quot;: 0.3, &quot;chin&quot;: 0.2, &quot;noseWidth&quot;: 0.3,
+      &quot;hair&quot;: 0, &quot;beard&quot;: 1,
+      &quot;skinRGB&quot;: 8014389, &quot;hairRGB&quot;: 1906967, &quot;irisRGB&quot;: 4991002
+    }
+  },
+  &quot;outfit&quot;: [&quot;wood-coat&quot;, &quot;wood-pants&quot;, &quot;plate-carrier&quot;, &quot;deck-shoes&quot;],
+  &quot;detail&quot;: 0
+}</code></pre><p class="p2c-key">hair 0 = Crop · beard 1 = Stubble · BMI 27.8 from 1.82 m and 92 kg · four garments, one per slot</p></details><p class="p2c-label"><span class="n" aria-hidden="true">3</span>Humagen builds it</p><p class="p2c-result"><span class="p2c-ok">✓ FromJson passed</span> · 1.82 m · 92 kg · BMI 27.8 · wood-coat, wood-pants, plate-carrier, deck-shoes</p>
+          </div>
+          <figure class="p2c-render"><img src="../assets/p2c-guard.webp" width="740" height="820" loading="lazy" alt="Humagen render of the guard preset: a solidly built man in his thirties with short dark hair and stubble, in a camouflage jacket and trousers with an olive plate carrier, on a light grey studio backdrop."><figcaption><span class="fig-label">Fig. 3</span> Security guard in camouflage and a plate carrier — render of this preset, Humagen demo studio, no retouching.</figcaption></figure>
+        </article>
+  </section>
+
+  <section class="hg-section" id="about-humagen" aria-labelledby="about-title">
+    <h2 id="about-title">What Humagen does</h2>
+    <div class="hg-about">
+      <div>
+        <p>Humagen builds clothed adult characters for Unity from a small set of numbers: height, mass, muscle, frame and body blend, a face description with named fields such as age, jaw, cheekbones, nose and lips, and a list of garments. Every garment is cut and refitted to the body it is worn on.</p>
+        <p>Characters are saved as JSON presets, so they can live in version control, come from your own level or population generator, or be written by an assistant. The result is a regular Unity object with skinned meshes; <code>figure.AddAnimator()</code> adds a 17-bone Humanoid Avatar for Mecanim animation (needs Unity's Animation module).</p>
+      </div>
+      <ul>
+        <li>Height 1.50–1.95&nbsp;m, BMI 17–36, muscle, frame, body blend</li>
+        <li>32 named face controls (60 morph fields), 4 hairstyles, 4 beard options incl. clean-shaven</li>
+        <li>18 garments and 7 ready outfits, refitted to each body and arm pose</li>
+        <li>Edit Mode window, runtime API, deterministic <code>Random(seed)</code></li>
+        <li>Prefab and FBX export · Built-in Render Pipeline and URP</li>
+        <li>Free under GPL-3.0 · commercial licence for closed-source games</li>
+      </ul>
+    </div>
+    <pre class="code" tabindex="0" aria-label="Loading a preset in C#"><code><span class="c">// a preset written by you or an assistant, saved as a text asset</span>
+var preset = CharacterPreset.FromJson(presetJson.text);
+var figure = preset.Create(transform);
+figure.AddAnimator(humanoidController);</code></pre>
+  </section>
+
+  <section class="hg-section" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Humagen FAQ</h2>
+    <dl class="faq">
+          <div><dt>What is Humagen?</dt><dd>A free, open-source character generator for Unity. It builds clothed adult characters from body measurements (height 1.50–1.95 m, BMI 17–36, muscle, frame), a face description and a list of garments — in the Unity Editor or at runtime.</dd></div>
+          <div><dt>Do I need to know how character generation works?</dt><dd>No. A character is a JSON preset with three parts: build (body and face), outfit (garment IDs) and detail. You can edit it by hand, save one from the Humagen window, or let an AI coding assistant write it.</dd></div>
+          <div><dt>Does Humagen include an AI model or call an AI service?</dt><dd>No. Humagen has no AI inside and makes no network requests. The assistant in the examples is an ordinary AI coding assistant that writes the JSON; Humagen only reads the preset and builds the character.</dd></div>
+          <div><dt>What happens if the assistant writes a wrong value?</dt><dd>CharacterPreset.FromJson range-checks every field it reads — height 1.50–1.95 m, BMI 17–36, face values, known garment IDs, one garment per slot — and throws an exception naming the problem instead of building a broken mesh. Field names must match exactly: an unknown key is ignored and a missing one becomes 0, so start the assistant from a saved preset.</dd></div>
+          <div><dt>Which clothes can a preset use?</dt><dd>18 garments, for example shore-long, cargo-shorts, orange-pfd, dive-full, wood-coat, wood-pants, plate-carrier and deck-shoes, combined freely with one garment per slot. There are also 7 ready outfits: Everyday, Field, Dive, Utility, Layered, Thermal and Base (body layer only). Each garment is cut and refitted to the body.</dd></div>
+          <div><dt>Is Humagen free for commercial games?</dt><dd>Yes, if your game&#x27;s source is released under the GPL: Humagen is free under GPL-3.0-only with an additional permission, including commercial use. A closed-source game, including one that only uses characters exported from Humagen, needs a commercial licence — write to <a href="mailto:hello@papanov.dev?subject=Commercial%20licence">hello@papanov.dev</a>.</dd></div>
+          <div><dt>Can I try it without Unity?</dt><dd>Yes, to explore it: the web demo runs in a desktop browser (about 170 MB on the first visit). Its Copy JSON and Paste JSON buttons work only inside the page, not with the system clipboard. To load your own or an assistant-written preset, use the Unity package: Load JSON in Window › Humagen, or CharacterPreset.FromJson.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="colophon">
+  <nav class="foot-nav" aria-label="Footer">
+    <ul>
+      <li><a href="../#products">Products</a></li>
+      <li><a href="../#water-lab">Water Lab</a></li>
+      <li><a href="../#services">Services</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+      <li><a href="#top">Back to top <span aria-hidden="true">↑</span></a></li>
+    </ul>
+  </nav>
+  <div class="foot-line">
+    <p>© 2026 Papa NOV</p>
+    <p>Fonts: Noto, <a href="../fonts/OFL.txt">SIL Open Font License</a></p>
+    <p>No cookies, no trackers.</p>
+  </div>
+</footer>
+</body>
+</html>

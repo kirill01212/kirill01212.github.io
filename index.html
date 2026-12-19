@@ -35,7 +35,6 @@
 
 <header class="masthead masthead--over">
   <a class="brand" href="./" aria-label="Papa NOV — home">
-    <span class="brand-mark"><img src="assets/logo-mark.svg" alt="" width="28" height="28"></span>
     <span class="brand-name">Papa NOV</span>
   </a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -60,7 +59,7 @@
          alt="A small wooden boat leaves a white wake across a calm sea at golden sunset — a frame from a Water Lab playtest build.">
     <div class="cover-scrim" aria-hidden="true"></div>
     <div class="cover-text">
-      <p class="eyebrow eyebrow--light">Papa NOV · an independent Unity studio</p>
+      <p class="eyebrow eyebrow--light">An independent Unity studio</p>
       <h1 id="cover-title">Unity tools and games, built from first&nbsp;principles.</h1>
       <p class="cover-deck">We make procedural character tools, a game about small boats on a living sea — and we build custom Unity work for others.</p>
       <div class="cover-cta">
@@ -122,6 +121,40 @@
       <li><figure><img src="assets/ck-face-ponytail.webp" width="600" height="540" loading="lazy" alt="Portrait of a generated woman with dark hair tied in a ponytail, wearing a blue everyday top."><figcaption><b>Ponytail</b></figcaption></figure></li>
     </ul>
     <p class="fig-note"><span class="fig-label">Fig. 2</span> Four hairstyles and four beard styles. Face shaping: age, jaw, cheekbones, nose, eye spacing, lips.</p>
+
+    <!-- R14/R15: prompt → preset → character (one example; more on /humagen/) -->
+    <section class="p2c-teaser" id="from-words" aria-labelledby="p2c-title">
+      <div class="p2c-text">
+        <p class="eyebrow">AI-friendly · a real example</p>
+        <h3 id="p2c-title">Describe a character. An assistant writes the preset. Humagen builds it.</h3>
+        <p class="lede">Characters are plain JSON presets, so an AI coding assistant can write them from a sentence.</p>
+        <p class="p2c-label"><span class="n" aria-hidden="true">1</span>The request</p><blockquote class="p2c-prompt"><p>“An old fisherman in his late sixties: weathered face, short grey hair and a full grey beard, a bit heavy. Long-sleeve top, cargo shorts and an orange life jacket.”</p></blockquote><p class="p2c-label"><span class="n" aria-hidden="true">2</span>The preset</p><details class="p2c-json"><summary>Preset written by the AI assistant · JSON, 20 lines</summary><pre class="code" tabindex="0" role="region" aria-label="Old fisherman in a life jacket: preset JSON"><code>{
+  &quot;build&quot;: {
+    &quot;Sex&quot;: 0.0,
+    &quot;Height&quot;: 1.72,
+    &quot;Mass&quot;: 84.0,
+    &quot;Muscle&quot;: 0.45,
+    &quot;Frame&quot;: 0.62,
+    &quot;Face&quot;: {
+      &quot;version&quot;: 1,
+      &quot;caucasian&quot;: 1.0, &quot;african&quot;: 0.0, &quot;asian&quot;: 0.0,
+      &quot;age&quot;: 0.88,
+      &quot;jaw&quot;: 0.3, &quot;square&quot;: 0.35, &quot;cheekHollow&quot;: 0.2,
+      &quot;nose&quot;: 0.35, &quot;brows&quot;: 0.3, &quot;eyeBag&quot;: 0.55, &quot;lips&quot;: -0.2,
+      &quot;hair&quot;: 0, &quot;beard&quot;: 3,
+      &quot;skinRGB&quot;: 14197882, &quot;hairRGB&quot;: 11053976, &quot;irisRGB&quot;: 5404547
+    }
+  },
+  &quot;outfit&quot;: [&quot;shore-long&quot;, &quot;cargo-shorts&quot;, &quot;orange-pfd&quot;, &quot;deck-shoes&quot;],
+  &quot;detail&quot;: 0
+}</code></pre><p class="p2c-key">hair 0 = Crop · beard 3 = Full · age 0.88 of 0…1 · colours are 0xRRGGBB written as integers</p></details><p class="p2c-label"><span class="n" aria-hidden="true">3</span>Humagen builds it</p><p class="p2c-result"><span class="p2c-ok">✓ FromJson passed</span> · 1.72 m · 84 kg · BMI 28.4 · shore-long, cargo-shorts, orange-pfd, deck-shoes</p>
+      </div>
+      <figure class="p2c-render"><img src="assets/p2c-fisherman.webp" width="740" height="820" loading="lazy" alt="Humagen render of the fisherman preset: an older, heavy-set man with short grey hair and a grey beard in a blue long-sleeve top, khaki cargo shorts and an orange life jacket, on a light grey studio backdrop."><figcaption><span class="fig-label">Example</span> Render of this preset — Humagen demo studio, no retouching.</figcaption></figure>
+      <div class="p2c-foot">
+        <p class="p2c-honest">This preset was written by an AI coding assistant from the request above and loaded unchanged with <code>CharacterPreset.FromJson</code>, which range-checks the values; then Humagen builds the character — the picture is a render of this exact preset, not a drawing.</p>
+        <div class="btn-row"><a class="btn btn--ink" href="humagen/#examples">See more examples <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
 
     <!-- key figures -->
     <ul class="figures" aria-label="Key figures">
@@ -268,6 +301,7 @@ figure.AddAnimator(controller);</code></pre>
   <nav class="foot-nav" aria-label="Footer">
     <ul>
       <li><a href="#products">Products</a></li>
+      <li><a href="humagen/">Humagen</a></li>
       <li><a href="#water-lab">Water Lab</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#support">Support</a></li>
