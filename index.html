@@ -9,12 +9,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Papa NOV — Unity tools and games, built from first principles</title>
-<meta name="description" content="Papa NOV is a small independent Unity studio: Atelier Character Kit, a free open-source character generator; Water Lab, a game of small boats on a living sea; and custom Unity development.">
+<meta name="description" content="Papa NOV is a small independent Unity studio: Humagen, a free open-source character generator; Water Lab, a game of small boats on a living sea; and custom Unity development.">
 <meta name="theme-color" content="#1c1a17">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Papa NOV">
 <meta property="og:title" content="Papa NOV — Unity tools and games">
-<meta property="og:description" content="Atelier Character Kit (free, open source), Water Lab (in development) and custom Unity development.">
+<meta property="og:description" content="Humagen (free, open source), Water Lab (in development) and custom Unity development.">
 <meta property="og:url" content="https://papanov.dev/">
 <meta property="og:image" content="https://papanov.dev/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -75,7 +75,7 @@
   <nav class="contents" aria-label="In this issue">
     <p class="eyebrow">In this issue</p>
     <ol>
-      <li><a href="#products"><span class="num">01</span><span class="c-title">Atelier Character Kit</span><span class="c-sub">Free, open-source character generator for Unity</span></a></li>
+      <li><a href="#products"><span class="num">01</span><span class="c-title">Humagen</span><span class="c-sub">Procedural Characters for Unity</span></a></li>
       <li><a href="#water-lab"><span class="num">02</span><span class="c-title">Water Lab</span><span class="c-sub">A game of small boats on a living sea — in development</span></a></li>
       <li><a href="#services"><span class="num">03</span><span class="c-title">Custom development</span><span class="c-sub">Unity, procedural characters, AI assistants</span></a></li>
     </ol>
@@ -87,12 +87,12 @@
       <span class="chapter-num" aria-hidden="true">01</span>
       <div>
         <p class="eyebrow">Chapter 01 · Products</p>
-        <h2 id="ck-title">Atelier Character Kit</h2>
-        <p class="deck">Generate clothed adult characters from height and BMI — in the Unity Editor or at runtime.</p>
+        <h2 id="ck-title">Humagen</h2>
+        <p class="deck">Procedural Characters for Unity — clothed adult characters from height and BMI, in the Unity Editor or at runtime.</p>
         <p class="meta">Free &amp; open source (GPL-3.0) · Unity 6000.3 · Built-in &amp; URP</p>
         <div class="btn-row">
           <a class="btn btn--ink" href="demo/">Try in browser <span class="btn-note">~170&nbsp;MB</span></a>
-          <a class="btn btn--line" href="https://github.com/kirill01212/atelier-character-kit">GitHub</a>
+          <a class="btn btn--line" href="https://github.com/kirill01212/humagen">GitHub</a>
           <a class="btn btn--line" href="#install">Install</a>
         </div>
       </div>
@@ -105,7 +105,7 @@
       </figure>
       <aside class="spread-side" aria-label="Figure 1 notes">
         <p class="fig-label">Fig. 1</p>
-        <p class="caption">Four characters, one kit. Field camo, dive with life vest, field, everyday — each garment cut and refitted to the body it is worn on.</p>
+        <p class="caption">Four characters, one generator. Field camo, dive with life vest, field, everyday — each garment cut and refitted to the body it is worn on.</p>
         <hr>
         <p class="small">Body from measurements: height 1.50–1.95&nbsp;m, BMI 17–36, muscle, frame, shoulder width, body blend.</p>
       </aside>
@@ -142,7 +142,7 @@
           <tr><th scope="row">Hair</th><td>4 hairstyles — Crop, Quiff, Curls, Ponytail · 4 beard styles</td></tr>
           <tr><th scope="row">Wardrobe</th><td>18 garments in 7 sets — Everyday, Field, Dive, Utility, Layered, Thermal, Base · refitted to each body and arm pose</td></tr>
           <tr><th scope="row">Rig</th><td>17-bone Unity Humanoid Avatar for Mecanim retargeting</td></tr>
-          <tr><th scope="row">Editor</th><td>Edit Mode window (Window › Atelier › Character Kit) · Undo/Redo · JSON presets · Prefab and FBX export</td></tr>
+          <tr><th scope="row">Editor</th><td>Edit Mode window (Window › Humagen) · Undo/Redo · JSON presets · Prefab and FBX export</td></tr>
           <tr><th scope="row">Lighting</th><td>Sun and shadows, point and spot lights, light and reflection probes · Studio preset</td></tr>
           <tr><th scope="row">Runtime</th><td>Runtime API · deterministic <code>Random(seed)</code></td></tr>
           <tr><th scope="row">Browser</th><td>WebGL Character Studio — body, face, outfits, random, camera views</td></tr>
@@ -153,14 +153,14 @@
       <div class="spec-side" id="install">
         <figure>
           <img src="assets/ck-editor.webp" width="1600" height="900" loading="lazy"
-               alt="The Character Kit Edit Mode window in Unity: body sliders on a dark panel beside a generated character.">
+               alt="The Humagen Edit Mode window in Unity: body sliders on a dark panel beside a generated character.">
           <figcaption><span class="fig-label">Fig. 3</span> The Edit Mode window, body tab.</figcaption>
         </figure>
         <h3 class="side-title">Install</h3>
         <ol class="steps">
           <li>In Unity 6000.3, open <b>Window › Package Manager</b>.</li>
-          <li>Choose <b>+ › Add package from git URL…</b> and paste <code class="url">https://github.com/kirill01212/atelier-character-kit.git</code></li>
-          <li>Or import the <b>.unitypackage</b> from the <a href="https://github.com/kirill01212/atelier-character-kit/releases">GitHub releases</a>.</li>
+          <li>Choose <b>+ › Add package from git URL…</b> and paste <code class="url">https://github.com/kirill01212/humagen.git</code> — package <code>com.papanov.humagen</code></li>
+          <li>Or import the <b>.unitypackage</b> from the <a href="https://github.com/kirill01212/humagen/releases">GitHub releases</a>.</li>
         </ol>
         <pre class="code" tabindex="0" aria-label="Illustrative code sample"><code><span class="c">// illustrative</span>
 var preset = CharacterPreset.Random(42);
@@ -238,11 +238,11 @@ figure.AddAnimator(controller);</code></pre>
   <section class="backmatter" aria-label="Support, contact and about">
     <div class="bm-col" id="support">
       <p class="eyebrow">Support the project</p>
-      <h2>The kit is free.</h2>
+      <h2>Humagen is free.</h2>
       <p>Donations keep it going — and so does a star on GitHub.</p>
       <div class="btn-col">
         <p class="soon-label">Donations — coming soon</p>
-        <a class="btn btn--line" href="https://github.com/kirill01212/atelier-character-kit">★ Star on GitHub</a>
+        <a class="btn btn--line" href="https://github.com/kirill01212/humagen">★ Star on GitHub</a>
       </div>
     </div>
     <div class="bm-col" id="contact">
