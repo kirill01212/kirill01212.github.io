@@ -46,15 +46,15 @@
         // The 153 MB data file is split into parts below GitHub's 100 MB file limit
         // (concatenate them in order to get the original character-studio.data).
         // They are downloaded in parallel and joined into one Blob URL for the Unity loader.
-        var VERSION = "36481f781957";
+        var VERSION = "5c3a78179c49";
         var BUILD = "Build/";
         var PARTS = [
-          ["character-studio.data.part0", 38360651],
-          ["character-studio.data.part1", 38360651],
-          ["character-studio.data.part2", 38360651],
-          ["character-studio.data.part3", 38360651]
+          ["character-studio.data.part0", 38374668],
+          ["character-studio.data.part1", 38374668],
+          ["character-studio.data.part2", 38374668],
+          ["character-studio.data.part3", 38374665]
         ];
-        var DATA_BYTES = 153442604, CODE_BYTES = 15499989 + 366819 + 19431;
+        var DATA_BYTES = 153498669, CODE_BYTES = 15505823 + 366819 + 19431;
         var DATA_SHARE = DATA_BYTES / (DATA_BYTES + CODE_BYTES);
         var canvas = document.querySelector("#unity-canvas");
         var fill = document.querySelector("#fill"), stage = document.querySelector("#stage");
