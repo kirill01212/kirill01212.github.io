@@ -1,0 +1,75 @@
+<!doctype html>
+<!--
+  GitHub Pages serves this file for any missing URL, at any depth (e.g. /a/b/missing).
+  Styles and the logo are inline; fonts and links are absolute from the site root (/),
+  so they resolve from any depth on https://kirill01212.github.io/.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — Papa NOV</title>
+<meta name="robots" content="noindex">
+<style>
+  @font-face { font-family: "Noto Serif Display"; src: url("/fonts/noto-serif-display-400.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Noto Serif"; src: url("/fonts/noto-serif-400.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Noto Serif"; src: url("/fonts/noto-serif-400i.woff2") format("woff2"); font-style: italic; font-display: swap; }
+  @font-face { font-family: "Noto Sans"; src: url("/fonts/noto-sans-700.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
+  :root { --paper:#f3eee5; --ink:#1c1a17; --ink-2:#4a443c; --rule:#cfc5b4; --accent:#9c3f17; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); color: var(--ink);
+         font: 400 1.0625rem/1.65 "Noto Serif", Georgia, Cambria, "Times New Roman", serif; }
+  a { color: inherit; text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  header { display: flex; align-items: center; gap: 12px; padding: 22px clamp(20px, 5vw, 64px); border-bottom: 1px solid var(--rule); }
+  .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none;
+           font: 400 1.4rem/1 "Noto Serif Display", "Noto Serif", Georgia, serif; }
+  .mark { display: grid; place-items: center; width: 40px; height: 40px; background: #1b2326; }
+  main { flex: 1; max-width: 1200px; width: 100%; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px) 88px; }
+  .head { display: grid; grid-template-columns: minmax(120px, 220px) 1fr; gap: 24px 48px; border-top: 1px solid var(--ink); padding-top: 28px; }
+  .num { font: 400 clamp(4rem, 9vw, 7.5rem)/.8 "Noto Serif Display", "Noto Serif", Georgia, serif; color: var(--accent); }
+  .eyebrow { font: 700 .78rem/1.4 "Noto Sans", "Segoe UI", system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 1rem; }
+  h1 { font: 400 clamp(2.4rem, 6vw, 4.4rem)/1.05 "Noto Serif Display", "Noto Serif", Georgia, serif; margin: 0 0 18px; letter-spacing: -.01em; }
+  .deck { font-style: italic; font-size: 1.25rem; max-width: 36ch; margin: 0 0 28px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; margin: 0; list-style: none; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 22px; text-decoration: none;
+         font: 700 .95rem/1.2 "Noto Sans", "Segoe UI", system-ui, sans-serif; border: 1px solid var(--ink); }
+  .btn--ink { background: var(--ink); color: var(--paper); }
+  .btn--ink:hover { background: var(--accent); border-color: var(--accent); }
+  .btn--line:hover { background: var(--ink); color: var(--paper); }
+  .skip { position: absolute; left: 12px; top: -80px; background: var(--ink); color: var(--paper); padding: 10px 16px;
+          font: 700 .9rem "Noto Sans", "Segoe UI", system-ui, sans-serif; text-decoration: none; }
+  .skip:focus { top: 12px; }
+  footer { padding: 24px clamp(20px, 5vw, 64px); border-top: 1px solid var(--rule); background: #ebe4d7; color: var(--ink-2);
+           font: 400 .88rem/1.4 "Noto Sans", "Segoe UI", system-ui, sans-serif; }
+  footer p { margin: 0; }
+  @media (max-width: 720px) { .head { grid-template-columns: 1fr; gap: 8px; } .num { font-size: 4rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="/" aria-label="Papa NOV — home">
+    <span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><rect x="6" y="18" width="9" height="22" fill="#c8e6a0"/><rect x="19.5" y="12" width="9" height="28" fill="#c8e6a0"/><rect x="33" y="6" width="9" height="34" fill="#c8e6a0"/></svg></span>
+    <span>Papa NOV</span>
+  </a>
+</header>
+<main id="main">
+  <div class="head">
+    <span class="num" aria-hidden="true">404</span>
+    <div>
+      <p class="eyebrow">Page not found</p>
+      <h1>This page has drifted off.</h1>
+      <p class="deck">The address may be mistyped, or the page has moved. Try one of these instead:</p>
+      <ul class="links">
+        <li><a class="btn btn--ink" href="/">Home</a></li>
+        <li><a class="btn btn--line" href="/#products">Atelier Character Kit</a></li>
+        <li><a class="btn btn--line" href="/#water-lab">Water Lab</a></li>
+        <li><a class="btn btn--line" href="/contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+<footer><p>© 2026 Papa NOV · No cookies, no trackers.</p></footer>
+</body>
+</html>

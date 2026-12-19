@@ -1,0 +1,286 @@
+<!doctype html>
+<!--
+  Papa NOV — studio site (static, GitHub Pages). No build step, no CDN, no trackers.
+  Links that are still placeholders (GitHub, donations, news, domain, demo URL) are listed
+  in CONFIG.md together with a one-line command to replace each of them in every page.
+-->
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papa NOV — Unity tools and games, built from first principles</title>
+<meta name="description" content="Papa NOV is a small independent Unity studio: Atelier Character Kit, a free open-source character generator; Water Lab, a game of small boats on a living sea; and custom Unity development.">
+<meta name="theme-color" content="#1c1a17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Papa NOV">
+<meta property="og:title" content="Papa NOV — Unity tools and games">
+<meta property="og:description" content="Atelier Character Kit (free, open source), Water Lab (in development) and custom Unity development.">
+<meta property="og:url" content="https://kirill01212.github.io/">
+<meta property="og:image" content="https://kirill01212.github.io/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small boat leaves a white wake across a calm sea at golden sunset — Water Lab playtest frame.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/noto-serif-display-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/noto-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = 'js';</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead masthead--over">
+  <a class="brand" href="./" aria-label="Papa NOV — home">
+    <span class="brand-mark"><img src="assets/logo-mark.svg" alt="" width="28" height="28"></span>
+    <span class="brand-name">Papa NOV</span>
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+    <span class="menu-icon" aria-hidden="true"><span></span></span>Menu
+  </button>
+  <nav class="site-nav" id="site-nav" aria-label="Primary">
+    <ul>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#water-lab">Water Lab</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#support">Support</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- COVER: the studio -->
+  <section class="cover" id="top" aria-labelledby="cover-title">
+    <img class="cover-img" src="assets/wl-sunset-wake.webp" width="1280" height="720" fetchpriority="high"
+         alt="A small wooden boat leaves a white wake across a calm sea at golden sunset — a frame from a Water Lab playtest build.">
+    <div class="cover-scrim" aria-hidden="true"></div>
+    <div class="cover-text">
+      <p class="eyebrow eyebrow--light">Papa NOV · an independent Unity studio</p>
+      <h1 id="cover-title">Unity tools and games, built from first&nbsp;principles.</h1>
+      <p class="cover-deck">We make procedural character tools, a game about small boats on a living sea — and we build custom Unity work for others.</p>
+      <div class="cover-cta">
+        <a class="btn btn--paper" href="#products">See our products</a>
+        <a class="btn btn--ghost" href="#services">Work with us</a>
+      </div>
+    </div>
+    <p class="cover-credit">Cover — <i>Water Lab</i>, frame from a playtest build.</p>
+  </section>
+
+  <!-- CONTENTS -->
+  <nav class="contents" aria-label="In this issue">
+    <p class="eyebrow">In this issue</p>
+    <ol>
+      <li><a href="#products"><span class="num">01</span><span class="c-title">Atelier Character Kit</span><span class="c-sub">Free, open-source character generator for Unity</span></a></li>
+      <li><a href="#water-lab"><span class="num">02</span><span class="c-title">Water Lab</span><span class="c-sub">A game of small boats on a living sea — in development</span></a></li>
+      <li><a href="#services"><span class="num">03</span><span class="c-title">Custom development</span><span class="c-sub">Unity, procedural characters, AI assistants</span></a></li>
+    </ol>
+  </nav>
+
+  <!-- 01 PRODUCTS -->
+  <section class="chapter" id="products" aria-labelledby="ck-title">
+    <header class="opener">
+      <span class="chapter-num" aria-hidden="true">01</span>
+      <div>
+        <p class="eyebrow">Chapter 01 · Products</p>
+        <h2 id="ck-title">Atelier Character Kit</h2>
+        <p class="deck">Generate clothed adult characters from height and BMI — in the Unity Editor or at runtime.</p>
+        <p class="meta">Free &amp; open source (GPL-3.0) · Unity 6000.3 · Built-in &amp; URP</p>
+        <div class="btn-row">
+          <a class="btn btn--ink" href="demo/">Try in browser <span class="btn-note">~170&nbsp;MB</span></a>
+          <a class="btn btn--line" href="https://github.com/kirill01212/atelier-character-kit">GitHub</a>
+          <a class="btn btn--line" href="#install">Install</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="spread">
+      <figure class="spread-main">
+        <img src="assets/ck-lineup.webp" width="1600" height="1067" loading="lazy"
+             alt="Four generated characters standing side by side on a grey studio backdrop: field camouflage, dive suit with life vest, field outfit and everyday clothes.">
+      </figure>
+      <aside class="spread-side" aria-label="Figure 1 notes">
+        <p class="fig-label">Fig. 1</p>
+        <p class="caption">Four characters, one kit. Field camo, dive with life vest, field, everyday — each garment cut and refitted to the body it is worn on.</p>
+        <hr>
+        <p class="small">Body from measurements: height 1.50–1.95&nbsp;m, BMI 17–36, muscle, frame, shoulder width, body blend.</p>
+      </aside>
+    </div>
+
+    <blockquote class="pull">
+      <p>“Age, jaw width, cheekbones, nose width, eye spacing, lip volume — sixty morph fields in every preset.”</p>
+    </blockquote>
+
+    <ul class="faces" aria-label="Four hairstyles">
+      <li><figure><img src="assets/ck-face-crop.webp" width="600" height="540" loading="lazy" alt="Portrait of a generated man with a short crop haircut, wearing a camouflage field shirt."><figcaption><b>Crop</b></figcaption></figure></li>
+      <li><figure><img src="assets/ck-face-quiff.webp" width="600" height="540" loading="lazy" alt="Portrait of a generated red-haired man with a quiff and full beard, wearing a dive top and life vest."><figcaption><b>Quiff</b> · with beard</figcaption></figure></li>
+      <li><figure><img src="assets/ck-face-curls.webp" width="600" height="540" loading="lazy" alt="Portrait of a generated character with short curly hair in a blue everyday top."><figcaption><b>Curls</b></figcaption></figure></li>
+      <li><figure><img src="assets/ck-face-ponytail.webp" width="600" height="540" loading="lazy" alt="Portrait of a generated woman with dark hair tied in a ponytail, wearing a blue everyday top."><figcaption><b>Ponytail</b></figcaption></figure></li>
+    </ul>
+    <p class="fig-note"><span class="fig-label">Fig. 2</span> Four hairstyles and four beard styles. Face shaping: age, jaw, cheekbones, nose, eye spacing, lips.</p>
+
+    <!-- key figures -->
+    <ul class="figures" aria-label="Key figures">
+      <li><span class="fig-num">1.50–1.95<small> m</small></span><span class="fig-what">height range</span></li>
+      <li><span class="fig-num">17–36</span><span class="fig-what">BMI range</span></li>
+      <li><span class="fig-num">60</span><span class="fig-what">face morph fields per preset</span></li>
+      <li><span class="fig-num">18</span><span class="fig-what">fitted garments in 7 sets</span></li>
+      <li><span class="fig-num">17</span><span class="fig-what">bones, Humanoid Avatar</span></li>
+    </ul>
+
+    <div class="specs">
+      <table class="spec-table">
+        <caption><span class="fig-label">Table 1</span> Specifications</caption>
+        <tbody>
+          <tr><th scope="row">Unity</th><td>6000.3 · Built-in Render Pipeline and URP · <span class="muted">HDRP not supported</span></td></tr>
+          <tr><th scope="row">Body</th><td>Height 1.50–1.95&nbsp;m · BMI 17–36 · muscle, frame, shoulder width, body blend</td></tr>
+          <tr><th scope="row">Face</th><td>Age, jaw width, cheekbones, nose width, eye spacing, lip volume · 60 morph fields per JSON preset (API)</td></tr>
+          <tr><th scope="row">Hair</th><td>4 hairstyles — Crop, Quiff, Curls, Ponytail · 4 beard styles</td></tr>
+          <tr><th scope="row">Wardrobe</th><td>18 garments in 7 sets — Everyday, Field, Dive, Utility, Layered, Thermal, Base · refitted to each body and arm pose</td></tr>
+          <tr><th scope="row">Rig</th><td>17-bone Unity Humanoid Avatar for Mecanim retargeting</td></tr>
+          <tr><th scope="row">Editor</th><td>Edit Mode window (Window › Atelier › Character Kit) · Undo/Redo · JSON presets · Prefab and FBX export</td></tr>
+          <tr><th scope="row">Lighting</th><td>Sun and shadows, point and spot lights, light and reflection probes · Studio preset</td></tr>
+          <tr><th scope="row">Runtime</th><td>Runtime API · deterministic <code>Random(seed)</code></td></tr>
+          <tr><th scope="row">Browser</th><td>WebGL Character Studio — body, face, outfits, random, camera views</td></tr>
+          <tr><th scope="row">Licence</th><td>Free and open source under GPL-3.0 · commercial licence for closed-source games · CC0 data: MakeHuman Community, Poly Haven</td></tr>
+          <tr><th scope="row">Limits</th><td>Adult characters only · linear blend skinning, no cloth simulation</td></tr>
+        </tbody>
+      </table>
+      <div class="spec-side" id="install">
+        <figure>
+          <img src="assets/ck-editor.webp" width="1600" height="900" loading="lazy"
+               alt="The Character Kit Edit Mode window in Unity: body sliders on a dark panel beside a generated character.">
+          <figcaption><span class="fig-label">Fig. 3</span> The Edit Mode window, body tab.</figcaption>
+        </figure>
+        <h3 class="side-title">Install</h3>
+        <ol class="steps">
+          <li>In Unity 6000.3, open <b>Window › Package Manager</b>.</li>
+          <li>Choose <b>+ › Add package from git URL…</b> and paste <code class="url">https://github.com/kirill01212/atelier-character-kit.git</code></li>
+          <li>Or import the <b>.unitypackage</b> from the <a href="https://github.com/kirill01212/atelier-character-kit/releases">GitHub releases</a>.</li>
+        </ol>
+        <pre class="code" tabindex="0" aria-label="Illustrative code sample"><code><span class="c">// illustrative</span>
+var preset = CharacterPreset.Random(42);
+var figure = preset.Create(transform);
+figure.AddAnimator(controller);</code></pre>
+        <p class="licence-note"><span class="fig-label">Licence</span> Open source under GPL-3.0. Making a closed-source game? A commercial licence is available — <a href="mailto:kirill.papanov@proton.me?subject=Commercial%20licence">write to us</a>.</p>
+      </div>
+    </div>
+
+    <!-- web demo -->
+    <div class="demo">
+      <figure class="demo-shot">
+        <img src="assets/ck-web-lineup.webp" width="1600" height="900" loading="lazy"
+             alt="The Character Studio web demo in a browser: four characters in a row with body and outfit controls.">
+      </figure>
+      <div class="demo-text">
+        <p class="eyebrow">No install needed</p>
+        <h3>Try it in your browser</h3>
+        <p>The Character Studio runs as a WebGL build: shape the body and face, change outfits, roll a random character and switch camera views.</p>
+        <a class="btn btn--ink" href="demo/">Open the web demo <span aria-hidden="true">→</span></a>
+        <p class="small">About 170&nbsp;MB to download on the first visit. Runs in desktop and mobile browsers; nothing to install.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 WATER LAB -->
+  <section class="chapter chapter--night" id="water-lab" aria-labelledby="wl-title">
+    <div class="night-inner">
+      <header class="opener">
+        <span class="chapter-num" aria-hidden="true">02</span>
+        <div>
+          <p class="eyebrow eyebrow--light">Chapter 02 · A game · <span class="status">In development</span></p>
+          <h2 id="wl-title">Water Lab</h2>
+          <p class="deck">Small boats on a living sea.</p>
+        </div>
+      </header>
+      <div class="wl-spread">
+        <figure class="wl-main">
+          <img src="assets/wl-storm-sun.webp" width="960" height="540" loading="lazy"
+               alt="A low sun over a rough, dark sea with a small boat riding the swell.">
+          <figcaption><span class="fig-label">Plate I</span> Low sun, rising sea.</figcaption>
+        </figure>
+        <div class="wl-text">
+          <p>A motor boat and a kayak. Waves that run from flat calm to storm, wakes and foam that trail behind you, and long sunsets over open water.</p>
+          <p class="small">Water Lab is in development. No release date or platforms are announced yet — frames on this page come from playtest builds.</p>
+        </div>
+      </div>
+      <ul class="plates" aria-label="More frames from playtest builds">
+        <li><figure><img src="assets/wl-kayak.webp" width="1600" height="900" loading="lazy" alt="A red kayak on the water."><figcaption><span class="fig-label">II</span> Kayak</figcaption></figure></li>
+        <li><figure><img src="assets/wl-storm-motor.webp" width="1600" height="900" loading="lazy" alt="A motor boat pushing through rough water."><figcaption><span class="fig-label">III</span> Motor boat, rough water</figcaption></figure></li>
+        <li><figure><img src="assets/wl-pier.webp" width="1600" height="900" loading="lazy" alt="A boat moored at a pier in shallow water at sunset."><figcaption><span class="fig-label">IV</span> Pier at sunset</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 03 SERVICES -->
+  <section class="chapter" id="services" aria-labelledby="sv-title">
+    <header class="opener">
+      <span class="chapter-num" aria-hidden="true">03</span>
+      <div>
+        <p class="eyebrow">Chapter 03 · Services</p>
+        <h2 id="sv-title">Custom development</h2>
+        <p class="deck">The same hands that build our tools, working on yours.</p>
+      </div>
+    </header>
+    <ol class="services">
+      <li><span class="s-num" aria-hidden="true">i.</span><h3>Unity development</h3><p>Tools, gameplay and WebGL builds.</p></li>
+      <li><span class="s-num" aria-hidden="true">ii.</span><h3>Procedural characters</h3><p>Bodies, faces and fitted clothing.</p></li>
+      <li><span class="s-num" aria-hidden="true">iii.</span><h3>AI assistants</h3><p>Integration into tools and workflows.</p></li>
+    </ol>
+    <p class="center"><a class="btn btn--ink" href="mailto:kirill.papanov@proton.me?subject=Custom%20development">Contact us</a></p>
+  </section>
+
+  <!-- BACK MATTER: support / contact / about -->
+  <section class="backmatter" aria-label="Support, contact and about">
+    <div class="bm-col" id="support">
+      <p class="eyebrow">Support the project</p>
+      <h2>The kit is free.</h2>
+      <p>Donations keep it going — and so does a star on GitHub.</p>
+      <div class="btn-col">
+        <p class="soon-label">Donations — coming soon</p>
+        <a class="btn btn--line" href="https://github.com/kirill01212/atelier-character-kit">★ Star on GitHub</a>
+      </div>
+    </div>
+    <div class="bm-col" id="contact">
+      <p class="eyebrow">Contact</p>
+      <h2>Write to us.</h2>
+      <p><a class="mail" href="mailto:kirill.papanov@proton.me">kirill.papanov@proton.me</a></p>
+      <p class="small">One address for support, product questions and custom work.</p>
+      <div class="btn-col">
+        <a class="btn btn--ink" href="mailto:kirill.papanov@proton.me">Email us</a>
+        <a class="btn btn--line" href="contact.html">All contact details</a>
+      </div>
+    </div>
+    <div class="bm-col" id="about">
+      <p class="eyebrow">About</p>
+      <h2>A small, open studio.</h2>
+      <p>Papa NOV is an independent studio building procedural character tools and Water Lab. Transparent scope, reproducible builds, and licence records for every asset.</p>
+      <p class="small">AI coding assistants are used in our development — we say so openly.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <nav class="foot-nav" aria-label="Footer">
+    <ul>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#water-lab">Water Lab</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#support">Support</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#top">Back to top <span aria-hidden="true">↑</span></a></li>
+    </ul>
+  </nav>
+  <div class="foot-line">
+    <p>© 2026 Papa NOV</p>
+    <p>Fonts: Noto, <a href="fonts/OFL.txt">SIL Open Font License</a></p>
+    <p>No cookies, no trackers.</p>
+  </div>
+</footer>
+</body>
+</html>
