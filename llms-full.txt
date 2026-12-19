@@ -1,0 +1,335 @@
+# Humagen — Procedural Characters for Unity (full text)
+
+> Humagen (Unity package `com.papanov.humagen`, version 1.0.1, by Papa NOV) is a free, open-source procedural character generator for Unity 6. It creates clothed, rigged adult humanoid characters (measured bodies, detailed faces, hairstyles and clothing fitted to each body) in the Unity Editor or at runtime, with the Built-in Render Pipeline or URP 17.3. Characters are plain JSON presets. License: GPL-3.0-only with an additional permission for Unity and platform components; closed-source games need a commercial license from Papa NOV (hello@papanov.dev).
+
+This file is a self-contained summary compiled from the Humagen README, Documentation/QuickStart.md, CHANGELOG.md, the license files in the repository and the product page https://papanov.dev/humagen/. Where they differ, the repository files are authoritative.
+
+## Links
+
+- [Product page](https://papanov.dev/humagen/): examples of AI-written presets with renders, FAQ
+- [Browser demo](https://papanov.dev/demo/): WebGL character studio, about 170 MB on the first visit
+- [GitHub repository](https://github.com/kirill01212/humagen)
+- [README](https://raw.githubusercontent.com/kirill01212/humagen/main/README.md)
+- [Documentation/QuickStart.md](https://raw.githubusercontent.com/kirill01212/humagen/main/Documentation/QuickStart.md)
+- [CHANGELOG.md](https://raw.githubusercontent.com/kirill01212/humagen/main/CHANGELOG.md)
+- [Releases](https://github.com/kirill01212/humagen/releases)
+- [OpenUPM](https://openupm.com/packages/com.papanov.humagen/)
+- [COMMERCIAL-LICENSE.md](https://raw.githubusercontent.com/kirill01212/humagen/main/COMMERCIAL-LICENSE.md)
+- [Contact](https://papanov.dev/contact.html): hello@papanov.dev
+
+## What it is
+
+Describe a person with physical measurements, shape the face, pick a hairstyle and an outfit, and the kit builds skinned, rigged meshes with clothing fitted to that exact body. It works in Play mode, in an Edit Mode window and in player builds.
+
+Use it as a character creator in the editor, as a random NPC generator in a game, or to export ready-made characters as prefabs.
+
+Features:
+
+- Measured bodies: height 1.50–1.95 m, body mass index (BMI) 17–36, muscle, frame, shoulder width and a blend between the female and male bases. Mass is derived from height and BMI.
+- Faces: a face model with 60 morph fields behind named controls (age, jaw, cheekbones, nose, eyes, lips and more; the product page counts 32 named face controls), skin detail, eyes and eyebrows, 4 hairstyles (Crop, Quiff, Curls, Ponytail) and 4 beard options (Shaved, Stubble, Moustache, Full). A native solver builds the head and joins it to the neck.
+- Clothing that fits: procedural garment patterns are cut and relaxed on each body — everyday wear, field uniform with plate carrier, thermal base layer, wetsuit, life vest, cap and shoes, with a permanent knit base layer. 18 garments and 7 ready outfits. Layers are fitted against the body and each other to avoid clipping; the fit follows the arm pose.
+- Edit Mode window: Window > Humagen. Edit body, face and outfit, undo/redo, random characters, save and load JSON presets, export.
+- Unity Humanoid: every character gets a Humanoid Avatar, so standard Mecanim clips play on it.
+- Export: prefab with all generated meshes and materials, or FBX through Unity's FBX Exporter.
+- Demo studio: a Play mode scene with four editable characters, camera framings and drag-to-rotate. The same scene is the browser demo.
+- Render pipelines: Built-in and Universal (URP 17.3). Characters follow scene lights, shadows, light probes and reflection probes.
+- Background fitting: refits run in stages off the main thread on desktop. The previous character stays visible until the replacement is ready.
+
+Use cases named in the README: random NPCs and crowds from a seed; a character creator inside a game (the Demo Studio sample is a starting point); ready-made characters exported as prefabs; prototypes and placeholders; AI-assisted workflows where an assistant writes presets; a base for your own generator.
+
+## Requirements
+
+- Unity 6000.3.29f1 or a later 6000.x release (developed and tested with 6000.3.29f1).
+- Built-in Render Pipeline or Universal Render Pipeline 17.3.
+- Desktop editor and players: Linux x86-64 (tested, glibc 2.27+), Windows x64 and macOS Intel/Apple Silicon (native binaries included, not yet tested in Unity on those systems).
+- WebGL: works in the browser demo build.
+- Modules: IMGUI and JSON Serialization (installed automatically). Animation is optional and enables the Humanoid API. FBX export needs `com.unity.formats.fbx` 5.0+.
+- Installing from a git URL needs Git on your PATH.
+- Android and iOS are not supported: there is no native face solver build for them.
+
+## Installation
+
+Use one installation method per project.
+
+Option A, Unity Package Manager (git URL):
+
+1. Open Window > Package Management > Package Manager.
+2. Click + > Install package from git URL...
+3. Enter `https://github.com/kirill01212/humagen.git` and click Install.
+
+To pin a version, append a tag, or add the line to `Packages/manifest.json`:
+
+```json
+"com.papanov.humagen": "https://github.com/kirill01212/humagen.git#v1.0.1"
+```
+
+The package appears as Humagen under Packages. To get the demo scene, select Humagen in the Package Manager, open the Samples tab and import Demo Studio. The scene is then `Assets/Samples/Humagen/1.0.1/Demo Studio/Studio.unity`.
+
+Option B, .unitypackage: download `Humagen-<version>.unitypackage` from https://github.com/kirill01212/humagen/releases and choose Assets > Import Package > Custom Package.... Import everything. The kit lands in `Assets/PapaNov/Humagen`, the demo scene is `Assets/PapaNov/Humagen/Demo/Studio.unity`.
+
+Option C, OpenUPM: the package is published on the OpenUPM registry as `com.papanov.humagen` (https://openupm.com/packages/com.papanov.humagen/); with openupm-cli: `openupm add com.papanov.humagen`.
+
+If your scripts use assembly definitions, reference `PapaNov.Humagen`.
+
+## Quick start
+
+Open the demo scene and press Play. A landscape Game view around 1600 × 900 works well. The first fit of four characters takes a few seconds.
+
+Create a character from code:
+
+```csharp
+using PapaNov.Humagen;
+using UnityEngine;
+
+public class ExampleAvatar : MonoBehaviour
+{
+    Figure figure;
+
+    void Start()
+    {
+        var preset = CharacterPreset.Example(1);   // or CharacterPreset.FromJson(json)
+        preset.build.Height = 1.8f;
+        figure = preset.Create(transform);         // synchronous; see BeginFit for staged fitting
+    }
+
+    void Update() => figure?.AnimateFace(Time.deltaTime);
+    void OnDestroy() => figure?.Dispose();
+}
+```
+
+Staged fitting keeps the previous character visible and runs off the main thread on desktop:
+
+```csharp
+using PapaNov.Humagen;
+using UnityEngine;
+
+public sealed class ExampleAvatar : MonoBehaviour
+{
+    Figure figure;
+    CharacterFit pending;
+
+    void Start()
+    {
+        var preset = CharacterPreset.Example(1);
+        preset.detail = DetailProfile.Scene;
+        preset.build.Height = 1.8f;
+        preset.build.Mass = 75f;
+        preset.outfit = CharacterPreset.Outfit(0);
+        string json = preset.ToJson();
+        pending = CharacterPreset.FromJson(json).BeginFit(.1f, transform);
+    }
+
+    void Update()
+    {
+        if (pending != null && pending.Step())
+        {
+            var previous = figure;
+            figure = pending.Take();
+            pending = null;
+            previous?.Dispose();
+        }
+        figure?.AnimateFace(Time.deltaTime);
+    }
+
+    void OnDestroy()
+    {
+        pending?.Dispose();
+        figure?.Dispose();
+    }
+}
+```
+
+Call `BeginFit`, `Step`, `Take` and `Dispose` on Unity's main thread and advance once per frame. `Step` returns false during background computations and between main-thread stages. `Take` activates the new figure and transfers ownership to you. To cancel, dispose the pending request.
+
+## Edit Mode window
+
+1. Choose Window > Humagen. The preview runs in its own scene; the active scene stays unchanged.
+2. Select an example or click Random. Change Body, Face and Outfit. Release a slider to apply the fit. Edit > Undo and Redo step through character edits.
+3. Drag the preview to rotate, raise the arms and switch between Full body and Close-up.
+4. Save JSON / Load JSON save and reopen presets. Export > Prefab… and Export > FBX… export the character.
+
+Detail: Scene (default) reduces hair geometry and fitting iterations for groups of characters; Portrait uses the full strand density and a longer fit for close work. The choice travels with the preset.
+
+## API overview
+
+Namespace `PapaNov.Humagen` (assembly `PapaNov.Humagen`); editor export in `PapaNov.Humagen.Editor`.
+
+- `CharacterPreset`: a character as data — `build` (body and face), `outfit` (garment IDs), `detail` (`DetailProfile.Scene` or `DetailProfile.Portrait`).
+- `CharacterPreset.Example(0..3)`: the four demo characters. `CharacterPreset.Random(seed)`: a repeatable random character (same seed, same character). `CharacterPreset.Outfit(0..6)`: the ready outfits named in `CharacterPreset.Looks` (Everyday, Field, Dive, Utility, Layered, Thermal, Base).
+- `CharacterPreset.FromJson(json)` / `preset.ToJson()`: load a validated preset, save a preset.
+- `preset.Create(parent)` / `preset.CreatePosed(armLift, parent)`: build a `Figure` synchronously. Arm lift ranges from 0 to 1.
+- `preset.BeginFit(armLift, parent)` returns a `CharacterFit` with `Step()`, `Take()`, `Dispose()`.
+- `preset.TryUpdateFace(figure, previous)`: apply a face-only edit; false means create a replacement.
+- `Figure`: `Root` (root Transform of a normal GameObject hierarchy with skinned meshes), `Joints` (skeleton), `Pose(armLift)` (garment fitting), `AnimateFace(seconds)`, `SetFace(spec)`, `CurrentFace`, `AddAnimator(controller)`, `ApplyBindPose()`, `DescribeHuman()`, `Dispose()`.
+- `Build`: `Height` (m), `Mass` (kg), `Muscle`, `Frame`, `Sex` (body blend), `Face`, `Delta[Measure.X]`; `Build.Random(seed, sexBias)`. `Delta` adjusts single measures (`Shoulders`, `Chest`, `Waist`, `Hips`, `LegFraction`, `ArmLength`, `LegGirth`, `ArmGirth`, `NeckLength`, `NeckWidth`, `Head`, `Hand`, `Foot`) within −0.2…0.2.
+- `FaceSpec`: named face controls driving 60 stored morph fields, `hair` (`HairStyle`), `beard` (`BeardStyle`), `skinRGB`, `hairRGB`, `irisRGB`; `FaceSpec.Generate(FaceSpec.Version, seed)`.
+- `Wardrobe`: `Items` lists every garment with its slot and layer; `Wardrobe.Dress(figure, ids)` then `figure.Pose()` re-dresses a figure; `DressExact` omits the automatic thermal item that `Dress` adds under `plate-carrier` or `orange-pfd` when nothing else is worn.
+- `CharacterLighting.Mode = CharacterLightingMode.Scene` (default, uses scene lights and probes) or `CharacterLightingMode.Studio` (fixed portrait light of the demo); also a component, Humagen > Character Lighting.
+- `CharacterExport.ExportPrefab(preset, "Assets/Characters/Hero.prefab")` and `CharacterExport.ExportFbx(preset, "Assets/Characters/Hero.fbx")` (editor scripts).
+
+New garments, materials and morph targets need changes to the package source: garments are C# code (a `[Garments]` method on `Figure.Tailor` returns `GarmentDef` entries). There is no registration API for other assemblies.
+
+## JSON presets
+
+A preset has three parts. `build` holds `Height` (metres), `Mass` (kg), `Muscle`, `Frame`, the body blend `Sex` and a `Face` block with named fields such as `age`, `jaw`, `cheekbones`, `nose`, `lips`, `hair`, `beard` and `skinRGB`. The face fields `european`, `african` and `eastAsian` are the shares of the three MakeHuman base face shapes and sum to 1. `outfit` lists garment IDs. `detail` selects the hair detail profile: 0 for Scene, 1 for Portrait.
+
+Validation by `CharacterPreset.FromJson`: height 1.50–1.95 m, BMI 17–36, frame, muscle and body blend in [0,1], face sliders in [-1,1] except age in [0,1], known garment IDs and one garment per slot. An invalid preset throws an exception that names the problem and is never built into a broken mesh. Field names must match exactly: an unknown key is ignored and a missing one becomes 0, so start from a saved preset.
+
+Version 1.0.1 renamed the face base-shape fields `caucasian`/`asian` to `european`/`eastAsian`. Old keys are still accepted by `CharacterPreset.FromJson`, `Build.Parse` and `FaceSpec.Load`; saved JSON always uses the new names. JSON read directly with `JsonUtility.FromJson` is not converted.
+
+Garment IDs used in the examples: `shore-tee`, `shore-long`, `cargo-shorts`, `deck-shoes`, `wood-coat`, `wood-pants`, `plate-carrier`, `dive-full`, `orange-pfd`, `thermal-base`. `Wardrobe.Items` lists all of them.
+
+The three presets below were written by an AI coding assistant from one-sentence requests and are shown with their renders on https://papanov.dev/humagen/. `hair`: 0 Crop, 1 Quiff, 2 Curls, 3 Ponytail. `beard`: 0 Shaved, 1 Stubble, 2 Moustache, 3 Full. Colours are 0xRRGGBB written as integers.
+
+"An old fisherman in his late sixties: weathered face, short grey hair and a full grey beard, a bit heavy. Long-sleeve top, cargo shorts and an orange life jacket."
+
+```json
+{
+  "build": {
+    "Sex": 0.0,
+    "Height": 1.72,
+    "Mass": 84.0,
+    "Muscle": 0.45,
+    "Frame": 0.62,
+    "Face": {
+      "version": 1,
+      "european": 1.0, "african": 0.0, "eastAsian": 0.0,
+      "age": 0.88,
+      "jaw": 0.3, "square": 0.35, "cheekHollow": 0.2,
+      "nose": 0.35, "brows": 0.3, "eyeBag": 0.55, "lips": -0.2,
+      "hair": 0, "beard": 3,
+      "skinRGB": 14197882, "hairRGB": 11053976, "irisRGB": 5404547
+    }
+  },
+  "outfit": ["shore-long", "cargo-shorts", "orange-pfd", "deck-shoes"],
+  "detail": 0
+}
+```
+
+"A young, athletic woman diver in a full wetsuit, dark hair in a ponytail."
+
+```json
+{
+  "build": {
+    "Sex": 1.0,
+    "Height": 1.68,
+    "Mass": 58.0,
+    "Muscle": 0.7,
+    "Frame": 0.4,
+    "Face": {
+      "version": 1,
+      "european": 0.6, "african": 0.0, "eastAsian": 0.4,
+      "age": 0.18,
+      "cheekbones": 0.4, "eyeSize": 0.2, "lips": 0.2, "jaw": -0.2,
+      "hair": 3, "beard": 0,
+      "skinRGB": 14254200, "hairRGB": 1906967, "irisRGB": 5007386
+    }
+  },
+  "outfit": ["dive-full"],
+  "detail": 0
+}
+```
+
+"A security guard in his thirties with a solid build and stubble. Camouflage jacket and trousers with a plate carrier on top."
+
+```json
+{
+  "build": {
+    "Sex": 0.0,
+    "Height": 1.82,
+    "Mass": 92.0,
+    "Muscle": 0.7,
+    "Frame": 0.7,
+    "Face": {
+      "version": 1,
+      "european": 0.2, "african": 0.8, "eastAsian": 0.0,
+      "age": 0.4,
+      "jaw": 0.5, "square": 0.5, "browDepth": 0.3, "chin": 0.2, "noseWidth": 0.3,
+      "hair": 0, "beard": 1,
+      "skinRGB": 8014389, "hairRGB": 1906967, "irisRGB": 4991002
+    }
+  },
+  "outfit": ["wood-coat", "wood-pants", "plate-carrier", "deck-shoes"],
+  "detail": 0
+}
+```
+
+Loading a preset at runtime:
+
+```csharp
+// A preset written or edited by an assistant, saved as a text asset
+var preset = CharacterPreset.FromJson(presetJson.text);
+var figure = preset.Create(transform);
+figure.AddAnimator(humanoidController);
+```
+
+## Animation
+
+`figure.AddAnimator(controller)` adds an Animator with a Humanoid Avatar built for that body (needs Unity's Animation module). The mapping covers Hips, Spine, Chest, Neck, Head and, on each side, the upper arm, forearm, hand, thigh, shin and foot (17 bones). Clavicles, fingers, toes, eyes and jaw are not mapped. During animation, clothing and hair follow the skeleton through linear skinning; garments refit only in `figure.Pose(armLift)`. A refit creates a new figure, so call `AddAnimator` again on the replacement. No physics simulation is provided.
+
+## Export
+
+- Export > Prefab… (or `CharacterExport.ExportPrefab`): a prefab with an Animator and Humanoid Avatar; meshes, materials, generated textures and the Avatar are stored in `<name> Data.asset` next to it. Keeps the full Humagen shading and needs no runtime fitting. A Scene detail character takes about 28–45 MB.
+- Export > FBX… (or `CharacterExport.ExportFbx`): needs `com.unity.formats.fbx` 5.0 or later (tested with 5.1.7). Stores skinned meshes, the skeleton, vertex colours and material slots in the bind T-pose; the imported FBX uses default materials. Use the prefab for Humagen shading in Unity and the FBX for other tools.
+
+## Lighting
+
+Two presets, both in Built-in and URP with the same materials. Scene (default): main directional light with real-time shadows, additional point and spot lights, light probes or ambient light, and the reflection probe. Studio: the fixed analytic portrait light of the demo and the Edit Mode window. In URP, shadows from additional lights, light cookies, light layers, reflection probe blending and box projection are not applied to characters; deferred rendering was not tested.
+
+## Limitations
+
+- Desktop testing was done on Linux x86-64. Windows and macOS native solvers are built and checked by symbol and digest but have not been run in Unity on those systems.
+- WebGL has no background threads: fitting runs on the main thread, so the page pauses briefly during a refit. Copy/Paste JSON in the browser uses an in-page buffer.
+- Clothing follows the skeleton through linear skinning; deep knee bends and large neck turns show skinning creases.
+- FBX export does not carry the kit's own shading; exported prefabs are large.
+
+## License
+
+Humagen is dual-licensed by Papa NOV.
+
+- Open-source projects: free under the GNU GPL version 3 (`GPL-3.0-only`) with an additional permission (LICENSE-EXCEPTION.md, GPL section 7) that allows combining the kit with the Unity Editor, engine and packages and with platform SDKs and runtimes. If you distribute a game that contains the kit, you distribute it under the GPL with its source code. This includes commercial use.
+- Closed-source projects: commercial license from Papa NOV, contact hello@papanov.dev. Terms and prices are provided on request (COMMERCIAL-LICENSE.md).
+- Characters created with Humagen (exported prefabs, FBX files, meshes, textures and other generated assets) are covered by the same terms: in open-source projects under GPL-3.0-only with the additional permission, in closed-source games and products only with a commercial license, also when a product contains the exported characters but not the kit itself.
+- Body and face data are converted from MakeHuman assets under CC0 1.0; fabric maps come from Poly Haven and 3DTextures.me under CC0 1.0. See THIRD-PARTY-NOTICES.md.
+- Pull requests are accepted under a short Contributor License Agreement (CONTRIBUTING.md).
+
+## FAQ
+
+**What is Humagen?**
+A free, open-source procedural character generator for Unity 6. It builds clothed, rigged humanoid characters from body measurements, a face description and an outfit, in the editor or at runtime.
+
+**Which Unity version and render pipelines?**
+Unity 6000.3.29f1 or a later 6000.x release; Built-in Render Pipeline or URP 17.3 with the same materials.
+
+**How do I install it?**
+Package Manager git URL `https://github.com/kirill01212/humagen.git`, the `.unitypackage` from GitHub Releases, or OpenUPM (`com.papanov.humagen`).
+
+**Do I need to know how character generation works?**
+No. A character is a JSON preset with three parts: build (body and face), outfit (garment IDs) and detail. You can edit it by hand, save one from the Humagen window, or let an AI coding assistant write it.
+
+**Does Humagen include an AI model, call an AI service or need the network?**
+No. The kit runs entirely locally, uses no AI service or model at runtime and makes no network requests. The assistant in the examples is an ordinary AI coding assistant that writes the JSON.
+
+**Can I generate random NPCs at runtime?**
+Yes. `CharacterPreset.Random(seed)` returns a repeatable random character with body, face, hairstyle and outfit. `preset.Create(parent)`, or staged fitting with `BeginFit`, builds it in a player build.
+
+**Can the characters play Mecanim (Humanoid) animations?**
+Yes. `figure.AddAnimator(controller)` adds a Humanoid Avatar built for that body. Exported prefabs include it too. Fingers, toes, eyes and jaw are not mapped.
+
+**Is this MakeHuman in Unity?**
+Humagen uses body and face data converted from MakeHuman CC0 assets, but it is a separate generator written for Unity. You do not need MakeHuman installed, and it does not import MakeHuman files. The clothing, fitting and face solver are Humagen's own code.
+
+**Can I export characters to Blender or other tools?**
+Yes, as FBX through Unity's FBX Exporter (`com.unity.formats.fbx`). The FBX stores geometry, skeleton, vertex colours and material slots. Humagen's own shading needs the prefab export.
+
+**Can I use it in a commercial or closed-source game?**
+In a game whose source is released under the GPL, yes, for free, including commercially. A closed-source game, including one that only uses characters exported with Humagen, needs a commercial license from Papa NOV (hello@papanov.dev).
+
+**Which platforms are supported?**
+Tested in the Unity Editor and players on Linux x86-64, and in WebGL (the browser demo). Native binaries for Windows x64 and macOS are included but not yet tested in Unity on those systems. Android and iOS are not supported.
+
+**Can I try it without Unity?**
+Yes, in the web demo at https://papanov.dev/demo/ (desktop browser, about 170 MB on the first visit). Its Copy JSON and Paste JSON buttons work only inside the page. To load your own preset, use the Unity package.
+
+**How was it developed?**
+With substantial help from AI coding assistants (OpenAI Codex, Anthropic Claude) for code, native builds, tests, packaging and documentation, under the direction and review of the maintainer.
