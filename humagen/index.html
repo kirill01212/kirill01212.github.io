@@ -40,6 +40,7 @@
  "applicationSubCategory": "Unity package",
  "operatingSystem": "Linux (tested); Windows, macOS (binaries included, untested); desktop browser (WebGL demo)",
  "softwareRequirements": "Unity 6000.3.29f1 or later 6000.x; Built-in Render Pipeline or URP 17.3",
+ "softwareVersion": "1.2.0",
  "license": "https://spdx.org/licenses/GPL-3.0-only.html",
  "isAccessibleForFree": true,
  "offers": {
@@ -103,7 +104,7 @@
    "name": "Which clothes can a preset use?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "18 garments, for example shore-long, cargo-shorts, orange-pfd, dive-full, wood-coat, wood-pants, plate-carrier and deck-shoes, combined freely with one garment per slot. There are also 7 ready outfits: Everyday, Field, Dive, Utility, Layered, Thermal and Base (body layer only). Each garment is cut and refitted to the body."
+    "text": "19 garments (18 + briefs underwear shorts), for example shore-long, cargo-shorts, orange-pfd, dive-full, wood-coat, wood-pants, plate-carrier and deck-shoes, combined freely with one garment per slot. There are also 7 ready outfits: Everyday, Field, Dive, Utility, Layered, Thermal and Base (underwear only). Each garment is cut and refitted to the body."
    }
   },
   {
@@ -119,7 +120,7 @@
    "name": "Can I try it without Unity?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes, to explore it: the web demo runs in a desktop browser (about 170 MB on the first visit). Its Copy JSON and Paste JSON buttons work only inside the page, not with the system clipboard. To load your own or an assistant-written preset, use the Unity package: Load JSON in Window › Humagen, or CharacterPreset.FromJson."
+    "text": "Yes, to explore it: the web demo runs in a desktop browser (about 54 MB on the first visit, Brotli-compressed). Its Copy JSON and Paste JSON buttons work only inside the page, not with the system clipboard. To load your own or an assistant-written preset, use the Unity package: Load JSON in Window › Humagen, or CharacterPreset.FromJson."
    }
   }
  ]
@@ -156,7 +157,7 @@
       <p class="deck">Clothed adult characters from height and BMI, in the Unity Editor or at runtime.</p>
       <p class="meta">Free &amp; open source (GPL-3.0) · Unity 6000.3 · Built-in &amp; URP</p>
       <div class="btn-row">
-        <a class="btn btn--ink" href="../demo/">Try in browser <span class="btn-note">~170&nbsp;MB</span></a>
+        <a class="btn btn--ink" href="../demo/">Try in browser <span class="btn-note">~54&nbsp;MB</span></a>
         <a class="btn btn--line" href="https://github.com/kirill01212/humagen">GitHub</a>
         <a class="btn btn--line" href="#examples">Examples</a>
       </div>
@@ -270,8 +271,8 @@
       </div>
       <ul>
         <li>Height 1.50–1.95&nbsp;m, BMI 17–36, muscle, frame, body blend</li>
-        <li>32 named face controls (60 morph fields), 4 hairstyles, 4 beard options incl. clean-shaven</li>
-        <li>18 garments and 7 ready outfits, refitted to each body and arm pose</li>
+        <li>32 named face controls (60 morph fields), 4 hairstyles, 4 beard options incl. clean-shaven, on baked hair cards</li>
+        <li>19 garments and 7 ready outfits, refitted to each body and arm pose</li>
         <li>Edit Mode window, runtime API, deterministic <code>Random(seed)</code></li>
         <li>Prefab and FBX export · Built-in Render Pipeline and URP</li>
         <li>Free under GPL-3.0 · commercial licence for closed-source games</li>
@@ -290,9 +291,9 @@ figure.AddAnimator(humanoidController);</code></pre>
           <div><dt>Do I need to know how character generation works?</dt><dd>No. A character is a JSON preset with three parts: build (body and face), outfit (garment IDs) and detail. You can edit it by hand, save one from the Humagen window, or let an AI coding assistant write it.</dd></div>
           <div><dt>Does Humagen include an AI model or call an AI service?</dt><dd>No. Humagen has no AI inside and makes no network requests. The assistant in the examples is an ordinary AI coding assistant that writes the JSON; Humagen only reads the preset and builds the character.</dd></div>
           <div><dt>What happens if the assistant writes a wrong value?</dt><dd>CharacterPreset.FromJson range-checks every field it reads — height 1.50–1.95 m, BMI 17–36, face values, known garment IDs, one garment per slot — and throws an exception naming the problem instead of building a broken mesh. Field names must match exactly: an unknown key is ignored and a missing one becomes 0, so start the assistant from a saved preset.</dd></div>
-          <div><dt>Which clothes can a preset use?</dt><dd>18 garments, for example shore-long, cargo-shorts, orange-pfd, dive-full, wood-coat, wood-pants, plate-carrier and deck-shoes, combined freely with one garment per slot. There are also 7 ready outfits: Everyday, Field, Dive, Utility, Layered, Thermal and Base (body layer only). Each garment is cut and refitted to the body.</dd></div>
+          <div><dt>Which clothes can a preset use?</dt><dd>19 garments (18 + briefs underwear shorts), for example shore-long, cargo-shorts, orange-pfd, dive-full, wood-coat, wood-pants, plate-carrier and deck-shoes, combined freely with one garment per slot. There are also 7 ready outfits: Everyday, Field, Dive, Utility, Layered, Thermal and Base (underwear only). Each garment is cut and refitted to the body.</dd></div>
           <div><dt>Is Humagen free for commercial games?</dt><dd>Yes, if your game&#x27;s source is released under the GPL: Humagen is free under GPL-3.0-only with an additional permission, including commercial use. A closed-source game, including one that only uses characters exported from Humagen, needs a commercial licence — write to <a href="mailto:hello@papanov.dev?subject=Commercial%20licence">hello@papanov.dev</a>.</dd></div>
-          <div><dt>Can I try it without Unity?</dt><dd>Yes, to explore it: the web demo runs in a desktop browser (about 170 MB on the first visit). Its Copy JSON and Paste JSON buttons work only inside the page, not with the system clipboard. To load your own or an assistant-written preset, use the Unity package: Load JSON in Window › Humagen, or CharacterPreset.FromJson.</dd></div>
+          <div><dt>Can I try it without Unity?</dt><dd>Yes, to explore it: the web demo runs in a desktop browser (about 54 MB on the first visit, Brotli-compressed). Its Copy JSON and Paste JSON buttons work only inside the page, not with the system clipboard. To load your own or an assistant-written preset, use the Unity package: Load JSON in Window › Humagen, or CharacterPreset.FromJson.</dd></div>
     </dl>
   </section>
 </main>

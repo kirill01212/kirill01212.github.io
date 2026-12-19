@@ -30,7 +30,7 @@
     <div id="loading">
       <div id="title">Loading the character editor…</div>
       <div id="bar"><div id="fill"></div></div>
-      <div id="stage">Downloading about 170 MB on the first visit</div>
+      <div id="stage">Downloading about 54 MB on the first visit</div>
       <div id="hint">The first start builds four characters; this takes a few seconds.</div>
       <a href="../">Back to the project page</a>
     </div>
@@ -43,108 +43,40 @@
     <script>
       window.studioTiming = { start: performance.now() };
       (function () {
-        // The 153 MB data file is split into parts below GitHub's 100 MB file limit
-        // (concatenate them in order to get the original character-studio.data).
-        // They are downloaded in parallel and joined into one Blob URL for the Unity loader.
-        var VERSION = "5c3a78179c49";
-        var BUILD = "Build/";
-        var PARTS = [
-          ["character-studio.data.part0", 38374668],
-          ["character-studio.data.part1", 38374668],
-          ["character-studio.data.part2", 38374668],
-          ["character-studio.data.part3", 38374665]
-        ];
-        var DATA_BYTES = 153498669, CODE_BYTES = 15505823 + 366819 + 19431;
-        var DATA_SHARE = DATA_BYTES / (DATA_BYTES + CODE_BYTES);
         var canvas = document.querySelector("#unity-canvas");
-        var fill = document.querySelector("#fill"), stage = document.querySelector("#stage");
-        var received = 0;
-
-        function url(name) { return BUILD + name + "?v=" + VERSION; }
-        function mb(bytes) { return Math.round(bytes / 1e6); }
-        function progress(p) { fill.style.width = (100 * Math.min(1, p)) + "%"; }
-
-        function fetchPart(part) {
-          return fetch(url(part[0])).then(function (response) {
-            if (!response.ok) throw new Error("Could not download " + part[0] + " (HTTP " + response.status + ")");
-            var chunks = [], length = 0;
-            function done() {
-              if (length !== part[1])
-                throw new Error(part[0] + " has " + length + " bytes, expected " + part[1] + ". Reload the page.");
-              return new Blob(chunks);
-            }
-            if (!response.body || !response.body.getReader) {
-              return response.arrayBuffer().then(function (buffer) {
-                chunks.push(buffer); length = buffer.byteLength; received += length;
-                progress(DATA_SHARE * received / DATA_BYTES);
-                return done();
-              });
-            }
-            var reader = response.body.getReader();
-            function pump() {
-              return reader.read().then(function (step) {
-                if (step.done) return done();
-                chunks.push(step.value);
-                length += step.value.length;
-                received += step.value.length;
-                progress(DATA_SHARE * received / DATA_BYTES);
-                stage.textContent = "Downloading " + mb(received) + " of " + mb(DATA_BYTES + CODE_BYTES) + " MB";
-                return pump();
-              });
-            }
-            return pump();
-          });
-        }
-
-        function loadScript(src) {
-          return new Promise(function (resolve, reject) {
-            var script = document.createElement("script");
-            script.src = src;
-            script.onload = resolve;
-            script.onerror = function () { reject(new Error("Could not load " + src)); };
-            document.body.appendChild(script);
-          });
-        }
-
-        var loader = loadScript(url("character-studio.loader.js"));
-        Promise.all(PARTS.map(fetchPart)).then(function (blobs) {
-          studioTiming.data = performance.now();
-          var dataUrl = URL.createObjectURL(new Blob(blobs, { type: "application/octet-stream" }));
-          stage.textContent = "Starting the engine";
-          return loader.then(function () {
-            return createUnityInstance(canvas, {
-              arguments: [],
-              dataUrl: dataUrl,
-              frameworkUrl: url("character-studio.framework.js"),
-              codeUrl: url("character-studio.wasm"),
-              streamingAssetsUrl: "StreamingAssets",
-              companyName: "Papa NOV",
-              productName: "Humagen",
-              productVersion: "1.0",
-            }, function (p) {
-              progress(DATA_SHARE + (1 - DATA_SHARE) * p);
-            });
+        var fill = document.querySelector("#fill");
+        var stage = document.querySelector("#stage");
+        var config = {
+          arguments: [],
+          dataUrl: "Build/web.data.unityweb",
+          frameworkUrl: "Build/web.framework.js.unityweb",
+          codeUrl: "Build/web.wasm.unityweb",
+          streamingAssetsUrl: "StreamingAssets",
+          companyName: "Papa NOV",
+          productName: "Humagen",
+          productVersion: "1.2.0",
+        };
+        var script = document.createElement("script");
+        script.src = "Build/web.loader.js";
+        script.onload = function () {
+          createUnityInstance(canvas, config, function (progress) {
+            fill.style.width = (100 * Math.min(1, progress)) + "%";
           }).then(function (instance) {
-            URL.revokeObjectURL(dataUrl);
-            return instance;
-          }, function (error) {
-            URL.revokeObjectURL(dataUrl);
-            throw error;
+            window.unityInstance = instance;
+            studioTiming.ready = performance.now();
+            requestAnimationFrame(function () { requestAnimationFrame(function () {
+              studioTiming.frame = performance.now();
+              document.querySelector("#loading").style.display = "none";
+              document.querySelector("#note").className = "";
+              console.log("Character studio ready in " + Math.round(studioTiming.frame - studioTiming.start) + " ms");
+            }); });
+          }).catch(function (message) {
+            document.querySelector("#title").textContent = "Could not start: " + message;
+            stage.textContent = "";
+            console.error(message);
           });
-        }).then(function (instance) {
-          window.unityInstance = instance;
-          studioTiming.ready = performance.now();
-          requestAnimationFrame(function () { requestAnimationFrame(function () {
-            studioTiming.frame = performance.now();
-            document.querySelector("#loading").style.display = "none";
-            document.querySelector("#note").className = "";
-            console.log("Character studio ready in " + Math.round(studioTiming.frame - studioTiming.start) + " ms");
-          }); });
-        }).catch(function (message) {
-          document.querySelector("#title").textContent = "Could not start: " + message;
-          stage.textContent = "";
-          console.error(message);
-        });
+        };
+        document.body.appendChild(script);
       })();
     </script>
   </body>
