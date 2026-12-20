@@ -40,7 +40,7 @@
  "applicationSubCategory": "Unity package",
  "operatingSystem": "Linux (tested); Windows, macOS (binaries included, untested); desktop browser (WebGL demo)",
  "softwareRequirements": "Unity 6000.3.29f1 or later 6000.x; Built-in Render Pipeline or URP 17.3",
- "softwareVersion": "1.2.0",
+ "softwareVersion": "1.3.0",
  "license": "https://spdx.org/licenses/GPL-3.0-only.html",
  "isAccessibleForFree": true,
  "offers": {
@@ -120,7 +120,7 @@
    "name": "Can I try it without Unity?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes, to explore it: the web demo runs in a desktop browser (about 54 MB on the first visit, Brotli-compressed). Its Copy JSON and Paste JSON buttons work only inside the page, not with the system clipboard. To load your own or an assistant-written preset, use the Unity package: Load JSON in Window › Humagen, or CharacterPreset.FromJson."
+    "text": "Yes, to explore it: the web demo runs in a desktop browser (about 54 MB on the first visit, Brotli-compressed) with hand-gesture buttons (Relaxed, Fist, Grip, Point). Its Copy JSON and Paste JSON buttons work only inside the page, not with the system clipboard. To load your own or an assistant-written preset, use the Unity package: Load JSON in Window › Humagen, or CharacterPreset.FromJson."
    }
   }
  ]
@@ -267,10 +267,12 @@
     <div class="hg-about">
       <div>
         <p>Humagen builds clothed adult characters for Unity from a small set of numbers: height, mass, muscle, frame and body blend, a face description with named fields such as age, jaw, cheekbones, nose and lips, and a list of garments. Every garment is cut and refitted to the body it is worn on.</p>
-        <p>Characters are saved as JSON presets, so they can live in version control, come from your own level or population generator, or be written by an assistant. The result is a regular Unity object with skinned meshes; <code>figure.AddAnimator()</code> adds a 17-bone Humanoid Avatar for Mecanim animation (needs Unity's Animation module).</p>
+        <p>Characters are saved as JSON presets, so they can live in version control, come from your own level or population generator, or be written by an assistant. The result is a regular Unity object with skinned meshes; <code>figure.AddAnimator()</code> adds a 47-bone Humanoid Avatar (17 body + 30 finger bones) for Mecanim animation (needs Unity's Animation module).</p>
+        <p>Hands and fingers are anatomical (phalanges, taper to the tip, joint creases and nails), and hand gestures are procedural: <code>figure.SetHandPose</code>, <code>TransitionHandPose</code>, <code>SetFingerCurl</code> and <code>AnimateHands</code> with presets <code>Relaxed</code>, <code>Fist</code>, <code>Grip</code>, <code>Point</code> — no figure or clothing rebuild.</p>
       </div>
       <ul>
         <li>Height 1.50–1.95&nbsp;m, BMI 17–36, muscle, frame, body blend</li>
+        <li>Anatomical fingers with phalanges, joint creases and nails · 47-bone Humanoid Avatar (17 body + 30 finger bones) · procedural hand-gesture API</li>
         <li>32 named face controls (60 morph fields), 4 hairstyles, 4 beard options incl. clean-shaven, on baked hair cards</li>
         <li>19 garments and 7 ready outfits, refitted to each body and arm pose</li>
         <li>Edit Mode window, runtime API, deterministic <code>Random(seed)</code></li>
@@ -293,7 +295,7 @@ figure.AddAnimator(humanoidController);</code></pre>
           <div><dt>What happens if the assistant writes a wrong value?</dt><dd>CharacterPreset.FromJson range-checks every field it reads — height 1.50–1.95 m, BMI 17–36, face values, known garment IDs, one garment per slot — and throws an exception naming the problem instead of building a broken mesh. Field names must match exactly: an unknown key is ignored and a missing one becomes 0, so start the assistant from a saved preset.</dd></div>
           <div><dt>Which clothes can a preset use?</dt><dd>19 garments (18 + briefs underwear shorts), for example shore-long, cargo-shorts, orange-pfd, dive-full, wood-coat, wood-pants, plate-carrier and deck-shoes, combined freely with one garment per slot. There are also 7 ready outfits: Everyday, Field, Dive, Utility, Layered, Thermal and Base (underwear only). Each garment is cut and refitted to the body.</dd></div>
           <div><dt>Is Humagen free for commercial games?</dt><dd>Yes, if your game&#x27;s source is released under the GPL: Humagen is free under GPL-3.0-only with an additional permission, including commercial use. A closed-source game, including one that only uses characters exported from Humagen, needs a commercial licence — write to <a href="mailto:hello@papanov.dev?subject=Commercial%20licence">hello@papanov.dev</a>.</dd></div>
-          <div><dt>Can I try it without Unity?</dt><dd>Yes, to explore it: the web demo runs in a desktop browser (about 54 MB on the first visit, Brotli-compressed). Its Copy JSON and Paste JSON buttons work only inside the page, not with the system clipboard. To load your own or an assistant-written preset, use the Unity package: Load JSON in Window › Humagen, or CharacterPreset.FromJson.</dd></div>
+          <div><dt>Can I try it without Unity?</dt><dd>Yes, to explore it: the web demo runs in a desktop browser (about 54 MB on the first visit, Brotli-compressed) with hand-gesture buttons (Relaxed, Fist, Grip, Point). Its Copy JSON and Paste JSON buttons work only inside the page, not with the system clipboard. To load your own or an assistant-written preset, use the Unity package: Load JSON in Window › Humagen, or CharacterPreset.FromJson.</dd></div>
     </dl>
   </section>
 </main>

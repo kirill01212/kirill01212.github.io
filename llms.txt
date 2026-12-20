@@ -1,6 +1,6 @@
 # Papa NOV — Humagen
 
-> Humagen (Unity package `com.papanov.humagen`, version 1.2.0) is a free, open-source procedural character generator for Unity 6 (6000.3.29f1 or later 6000.x). It builds clothed, rigged adult humanoid characters from body measurements (height 1.50–1.95 m, BMI 17–36, muscle, frame, body blend), a face description and a list of garments, in the Unity Editor or at runtime, with the Built-in Render Pipeline or URP 17.3. Characters are plain JSON presets. License: GPL-3.0-only with an additional permission for Unity and platform components; closed-source games need a commercial license from Papa NOV (hello@papanov.dev).
+> Humagen (Unity package `com.papanov.humagen`, version 1.3.0) is a free, open-source procedural character generator for Unity 6 (6000.3.29f1 or later 6000.x). It builds clothed, rigged adult humanoid characters from body measurements (height 1.50–1.95 m, BMI 17–36, muscle, frame, body blend), a face description and a list of garments, in the Unity Editor or at runtime, with the Built-in Render Pipeline or URP 17.3. Characters are plain JSON presets. 1.3.0 adds anatomical hands and fingers (phalanges, taper to the tip, joint creases and nails), a 47-bone Humanoid Avatar (17 body + 30 finger bones, 51 joints preserving 1.2.0 joints 0–20), and a procedural `Figure` hand-gesture API (`SetHandPose`, `TransitionHandPose`, `SetFingerCurl`, `SetFingerPose`, `AnimateHands`, presets `HandPosePreset.Relaxed`/`Fist`/`Grip`/`Point`; browser demo hand-gesture buttons, ~54.1 MB / 51.6 MiB Brotli). License: GPL-3.0-only with an additional permission for Unity and platform components; closed-source games need a commercial license from Papa NOV (hello@papanov.dev).
 
 Papa NOV is an independent Unity studio. This site (papanov.dev) hosts the Humagen product page, a WebGL browser demo and contact details; the home page also describes Water Lab (a game in development) and custom Unity development services.
 
@@ -10,19 +10,19 @@ Key facts about Humagen:
 - Edit Mode window: *Window > Humagen* (body, face, outfit, undo/redo, random, Save/Load JSON, Export > Prefab / Prefab (readable meshes) / FBX).
 - Face: 60 morph fields behind named controls, 4 hairstyles and 4 beard styles on baked multi-layer hair cards (`HairLocks.png` 1024×1024 atlas) in both Scene and Portrait detail profiles. Clothing: 19 garments (18 + `briefs` underwear shorts) and 7 ready outfits (Base is underwear only; `briefs` are worn automatically when no other garment covers the hips), cut and refitted to each body and arm pose. `CharacterPreset.Random(seed)` picks only dressed looks; `CharacterPreset.BaseLook` is the Base look index.
 - Export: prefab with Humanoid Avatar (compressed, non-readable meshes by default; `keepMeshesReadable` / Export > Prefab (readable meshes)… keeps them readable; Scene ~10–21 MB, Portrait ~12–26 MB); binary FBX through Unity's FBX Exporter (`com.unity.formats.fbx` 5.0+). Since 1.2.0 the four 2048×4096 clothing textures are BC7/DXT5-compressed (4× less VRAM) and `DermisChart` is 256×256 RGBAHalf (8× smaller).
-- Install: Unity Package Manager git URL `https://github.com/kirill01212/humagen.git` (pin with `#v1.2.0`), the `Humagen-1.2.0.unitypackage` from GitHub Releases, or the OpenUPM registry.
+- Install: Unity Package Manager git URL `https://github.com/kirill01212/humagen.git` (pin with `#v1.3.0`), the `Humagen-1.3.0.unitypackage` (~97.7 MiB) from GitHub Releases, or the OpenUPM registry.
 - Tested on Linux x86-64 and WebGL; Windows x64 and macOS native binaries are included but not yet tested in Unity on those systems. Android and iOS are not supported.
 - Runs locally: no AI model or AI service inside, no network requests. Body and face data are converted from MakeHuman CC0 assets; MakeHuman itself is not needed.
 
 ## Humagen
 
 - [Humagen product page](https://papanov.dev/humagen/): overview, three AI-written JSON preset examples with renders, feature list, FAQ
-- [Browser demo](https://papanov.dev/demo/): WebGL character studio (about 54 MB download, Brotli-compressed with decompression fallback, desktop browser with WebGL 2 recommended)
+- [Browser demo](https://papanov.dev/demo/): WebGL character studio (~54.1 MB / 51.6 MiB Brotli-compressed download with decompression fallback, hand-gesture buttons `Relaxed`, `Fist`, `Grip`, `Point`, desktop browser with WebGL 2 recommended)
 - [GitHub repository](https://github.com/kirill01212/humagen): source, issues, releases
 - [README](https://raw.githubusercontent.com/kirill01212/humagen/main/README.md): features, requirements, installation, quick start, JSON presets, extension points, limitations, FAQ, license
 - [Documentation / QuickStart](https://raw.githubusercontent.com/kirill01212/humagen/main/Documentation/QuickStart.md): render pipeline setup, Edit Mode window, Mecanim animation, prefab/FBX export, demo studio, runtime API with staged fitting, lighting, troubleshooting
-- [CHANGELOG](https://raw.githubusercontent.com/kirill01212/humagen/main/CHANGELOG.md): 1.2.0 baked multi-layer hair cards, compressed clothing textures, smaller `DermisChart`, compressed non-readable prefab export with `keepMeshesReadable` option, binary FBX, compressed WebGL demo; 1.1.0 Base look underwear shorts (`briefs`) and dressed random looks; 1.0.1 renamed face base-shape fields `caucasian`/`asian` to `european`/`eastAsian` (old keys still accepted by `FromJson`)
-- [Releases](https://github.com/kirill01212/humagen/releases): `Humagen-1.2.0.unitypackage` and earlier versions
+- [CHANGELOG](https://raw.githubusercontent.com/kirill01212/humagen/main/CHANGELOG.md): 1.3.0 anatomical hands and fingers, 47-bone Humanoid Avatar, `Figure` hand-gesture API (`FigureHands.cs`); 1.2.0 baked multi-layer hair cards, compressed clothing textures, smaller `DermisChart`, compressed non-readable prefab export with `keepMeshesReadable` option, binary FBX, compressed WebGL demo; 1.1.0 Base look underwear shorts (`briefs`) and dressed random looks; 1.0.1 renamed face base-shape fields `caucasian`/`asian` to `european`/`eastAsian` (old keys still accepted by `FromJson`)
+- [Releases](https://github.com/kirill01212/humagen/releases): `Humagen-1.3.0.unitypackage` (~97.7 MiB) and earlier versions
 - [OpenUPM package page](https://openupm.com/packages/com.papanov.humagen/): `com.papanov.humagen` on the OpenUPM registry
 
 ## License

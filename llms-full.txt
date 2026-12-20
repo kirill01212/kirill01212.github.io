@@ -1,13 +1,13 @@
 # Humagen — Procedural Characters for Unity (full text)
 
-> Humagen (Unity package `com.papanov.humagen`, version 1.2.0, by Papa NOV) is a free, open-source procedural character generator for Unity 6. It creates clothed, rigged adult humanoid characters (measured bodies, detailed faces, hairstyles and clothing fitted to each body) in the Unity Editor or at runtime, with the Built-in Render Pipeline or URP 17.3. Characters are plain JSON presets. License: GPL-3.0-only with an additional permission for Unity and platform components; closed-source games need a commercial license from Papa NOV (hello@papanov.dev).
+> Humagen (Unity package `com.papanov.humagen`, version 1.3.0, by Papa NOV) is a free, open-source procedural character generator for Unity 6. It creates clothed, rigged adult humanoid characters (measured bodies, detailed faces, hairstyles and clothing fitted to each body) in the Unity Editor or at runtime, with the Built-in Render Pipeline or URP 17.3. Characters are plain JSON presets. 1.3.0 adds anatomical hands and fingers (phalanges, taper to the tip, joint creases and nails) and a 47-bone Humanoid Avatar (17 body + 30 finger bones, 51 joints preserving 1.2.0 joints 0–20) with procedural hand gestures. License: GPL-3.0-only with an additional permission for Unity and platform components; closed-source games need a commercial license from Papa NOV (hello@papanov.dev).
 
 This file is a self-contained summary compiled from the Humagen README, Documentation/QuickStart.md, CHANGELOG.md, the license files in the repository and the product page https://papanov.dev/humagen/. Where they differ, the repository files are authoritative.
 
 ## Links
 
 - [Product page](https://papanov.dev/humagen/): examples of AI-written presets with renders, FAQ
-- [Browser demo](https://papanov.dev/demo/): WebGL character studio, about 54 MB on the first visit (Brotli-compressed with decompression fallback)
+- [Browser demo](https://papanov.dev/demo/): WebGL character studio, ~54.1 MB (51.6 MiB) on the first visit (Brotli-compressed with decompression fallback, hand-gesture buttons `Relaxed`, `Fist`, `Grip`, `Point`)
 - [GitHub repository](https://github.com/kirill01212/humagen)
 - [README](https://raw.githubusercontent.com/kirill01212/humagen/main/README.md)
 - [Documentation/QuickStart.md](https://raw.githubusercontent.com/kirill01212/humagen/main/Documentation/QuickStart.md)
@@ -29,9 +29,10 @@ Features:
 - Faces: a face model with 60 morph fields behind named controls (age, jaw, cheekbones, nose, eyes, lips and more; the product page counts 32 named face controls), skin detail, eyes and eyebrows, 4 hairstyles (Crop, Quiff, Curls, Ponytail) and 4 beard options (Shaved, Stubble, Moustache, Full) on baked multi-layer hair cards (`HairLocks.png` 1024×1024 atlas, compact rigid mesh 40 B/vertex) in both Scene and Portrait detail profiles. A native solver builds the head and joins it to the neck.
 - Clothing that fits: procedural garment patterns are cut and relaxed on each body — everyday wear, field uniform with plate carrier, thermal base layer, wetsuit, life vest, cap and shoes. 19 garments (18 + `briefs` underwear shorts) and 7 ready outfits. The Base look is underwear only: the upper body is the character's own skin and simple dark underwear shorts with a level hem (`briefs`, slot `Underwear`) are worn automatically whenever no other garment covers the hips. Layers are fitted against the body and each other to avoid clipping; the fit follows the arm pose. The four 2048×4096 clothing textures are BC7 (Standalone) / DXT5 (WebGL) compressed (4× less VRAM: 170.7 → 42.7 MiB) and the runtime skin chart `DermisChart` is 256×256 RGBAHalf (8× smaller).
 - Edit Mode window: Window > Humagen. Edit body, face and outfit, undo/redo, random characters, save and load JSON presets, export.
+- Anatomical hands and fingers: slender fingers with phalanges, taper to the tip, joint creases and nails, 47-bone Unity Humanoid Avatar (17 body + 30 finger bones, 51 joints) and procedural hand gestures through the `Figure` hand-gesture API (`FigureHands.cs`) (`SetHandPose`, `TransitionHandPose`, `SetFingerCurl`, `SetFingerPose`, `AnimateHands` with presets `Relaxed`, `Fist`, `Grip`, `Point`).
 - Unity Humanoid: every character gets a Humanoid Avatar, so standard Mecanim clips play on it.
 - Export: prefab with all generated meshes and materials (compressed, non-readable by default; `keepMeshesReadable` / Export > Prefab (readable meshes)… keeps them readable), or binary FBX through Unity's FBX Exporter.
-- Demo studio: a Play mode scene with four editable characters, camera framings and drag-to-rotate. The same scene is the browser demo.
+- Demo studio: a Play mode scene with four editable characters, camera framings, drag-to-rotate and a hand-gesture switcher (`Relaxed`, `Fist`, `Grip`, `Point`). The same scene is the browser demo.
 - Render pipelines: Built-in and Universal (URP 17.3). Characters follow scene lights, shadows, light probes and reflection probes.
 - Background fitting: refits run in stages off the main thread on desktop. The previous character stays visible until the replacement is ready.
 
@@ -60,10 +61,10 @@ Option A, Unity Package Manager (git URL):
 To pin a version, append a tag, or add the line to `Packages/manifest.json`:
 
 ```json
-"com.papanov.humagen": "https://github.com/kirill01212/humagen.git#v1.2.0"
+"com.papanov.humagen": "https://github.com/kirill01212/humagen.git#v1.3.0"
 ```
 
-The package appears as Humagen under Packages. To get the demo scene, select Humagen in the Package Manager, open the Samples tab and import Demo Studio. The scene is then `Assets/Samples/Humagen/1.2.0/Demo Studio/Studio.unity`.
+The package appears as Humagen under Packages. To get the demo scene, select Humagen in the Package Manager, open the Samples tab and import Demo Studio. The scene is then `Assets/Samples/Humagen/1.3.0/Demo Studio/Studio.unity`.
 
 Option B, .unitypackage: download `Humagen-<version>.unitypackage` from https://github.com/kirill01212/humagen/releases and choose Assets > Import Package > Custom Package.... Import everything. The kit lands in `Assets/PapaNov/Humagen`, the demo scene is `Assets/PapaNov/Humagen/Demo/Studio.unity`.
 
@@ -160,7 +161,7 @@ Namespace `PapaNov.Humagen` (assembly `PapaNov.Humagen`); editor export in `Papa
 - `preset.Create(parent)` / `preset.CreatePosed(armLift, parent)`: build a `Figure` synchronously. Arm lift ranges from 0 to 1.
 - `preset.BeginFit(armLift, parent)` returns a `CharacterFit` with `Step()`, `Take()`, `Dispose()`.
 - `preset.TryUpdateFace(figure, previous)`: apply a face-only edit; false means create a replacement.
-- `Figure`: `Root` (root Transform of a normal GameObject hierarchy with skinned meshes), `Joints` (skeleton), `Pose(armLift)` (garment fitting), `AnimateFace(seconds)`, `SetFace(spec)`, `CurrentFace`, `AddAnimator(controller)`, `ApplyBindPose()`, `DescribeHuman()`, `Dispose()`.
+- `Figure`: `Root` (root Transform of a normal GameObject hierarchy with skinned meshes), `Joints` (skeleton), `Pose(armLift)` (garment fitting), `AnimateFace(seconds)`, `SetFace(spec)`, `CurrentFace`, `AddAnimator(controller)`, `ApplyBindPose()`, `DescribeHuman()`, `Dispose()`. Hand gestures: `HandIdleMotion`, `GetHandPose(side)`, `SetHandPose(side, preset, blend = 1f)` / `SetHandPose(side, from, to, t)`, `TransitionHandPose(side, target, duration = 0.25f)`, `SetFingerCurl(side, finger, curl, spread = 0f)`, `SetFingerPose(side, finger, pose)`, `ClearFingerOverride(side, finger)`, `ClearFingerOverrides(side)`, `ResetHandPose(side)`, `ResetHands()`, `AnimateHands(deltaTime)`; types `HandSide`, `HandPosePreset`, `FingerId`, `FingerPose`.
 - `Build`: `Height` (m), `Mass` (kg), `Muscle`, `Frame`, `Sex` (body blend), `Face`, `Delta[Measure.X]`; `Build.Random(seed, sexBias)`. `Delta` adjusts single measures (`Shoulders`, `Chest`, `Waist`, `Hips`, `LegFraction`, `ArmLength`, `LegGirth`, `ArmGirth`, `NeckLength`, `NeckWidth`, `Head`, `Hand`, `Foot`) within −0.2…0.2.
 - `FaceSpec`: named face controls driving 60 stored morph fields, `hair` (`HairStyle`), `beard` (`BeardStyle`), `skinRGB`, `hairRGB`, `irisRGB`; `FaceSpec.Generate(FaceSpec.Version, seed)`.
 - `Wardrobe`: `Items` lists every garment with its slot and layer (19 items including `briefs`, slot `Underwear`); `Wardrobe.Find("briefs")` returns the underwear shorts; `Wardrobe.Dress(figure, ids)` then `figure.Pose()` re-dresses a figure; `DressExact` omits the automatic thermal item that `Dress` adds under `plate-carrier` or `orange-pfd` when nothing else is worn. Both add plain `briefs` when no other garment covers the hips.
@@ -265,7 +266,7 @@ figure.AddAnimator(humanoidController);
 
 ## Animation
 
-`figure.AddAnimator(controller)` adds an Animator with a Humanoid Avatar built for that body (needs Unity's Animation module). The mapping covers Hips, Spine, Chest, Neck, Head and, on each side, the upper arm, forearm, hand, thigh, shin and foot (17 bones). Clavicles, fingers, toes, eyes and jaw are not mapped. During animation, clothing and hair follow the skeleton through linear skinning; garments refit only in `figure.Pose(armLift)`. A refit creates a new figure, so call `AddAnimator` again on the replacement. No physics simulation is provided.
+`figure.AddAnimator(controller)` adds an Animator with a Humanoid Avatar built for that body (needs Unity's Animation module). The mapping covers 47 Humanoid bones (17 body + 30 finger bones: 15 per hand across thumb, index, middle, ring and little proximal/intermediate/distal; 51 joints total preserving 1.2.0 joints 0–20). Clavicles, toes, eyes and jaw are not mapped. Standard Humanoid clips with finger curves move the fingers directly; the `Figure` hand-gesture API (`FigureHands.cs`) gives procedural gestures without rebuilding the figure or clothing. During animation, clothing and hair follow the skeleton through linear skinning; garments refit only in `figure.Pose(armLift)`. A refit creates a new figure, so call `AddAnimator` again on the replacement. No physics simulation is provided.
 
 ## Export
 
@@ -283,8 +284,9 @@ Two presets, both in Built-in and URP with the same materials. Scene (default): 
 - Clothing follows the skeleton through linear skinning; deep knee bends and large neck turns show skinning creases.
 - FBX export does not carry the kit's own shading. Exported prefabs are about 10–21 MB (Scene detail) or 12–26 MB (Portrait).
 
-## What changed in 1.1.0–1.2.0
+## What changed in 1.1.0–1.3.0
 
+- 1.3.0: anatomical fingers with 0 extra triangles, 30 finger bones Humanoid / 51 joints, `Figure` hand-gesture API (`FigureHands.cs`), hand-gesture buttons in Demo Studio, fixed hand skin tone and wrist seam, `Humagen-1.3.0.unitypackage` (~97.72 MiB), WebGL demo ~54.1 MB / 51.56 MiB.
 - 1.2.0: hair and beard on baked multi-layer hair cards (`HairLocks.png` 1024×1024 atlas) in both Scene and Portrait profiles, with a compact rigid mesh (40 B/vertex, 10–40× less head mesh memory, 3–10× faster head build) and Hashed Alpha fallback when MSAA is off; compressed 2048×4096 clothing textures (BC7/DXT5, 4× less VRAM); smaller `DermisChart` (256×256 RGBAHalf, 8× smaller); compressed, non-readable prefab exports by default with `keepMeshesReadable` / Export > Prefab (readable meshes)… option; binary FBX (~7× smaller); compressed Brotli WebGL demo (~54 MB, single data file).
 - 1.1.0: Base look is underwear only (upper body is skin, `briefs` shorts with a level hem, slot `Underwear`, worn automatically when no garment covers the hips); `CharacterPreset.Random(seed)` picks only dressed looks; `CharacterPreset.BaseLook` is the Base look index.
 
@@ -319,7 +321,7 @@ No. The kit runs entirely locally, uses no AI service or model at runtime and ma
 Yes. `CharacterPreset.Random(seed)` returns a repeatable random character with body, face, hairstyle and outfit. `preset.Create(parent)`, or staged fitting with `BeginFit`, builds it in a player build.
 
 **Can the characters play Mecanim (Humanoid) animations?**
-Yes. `figure.AddAnimator(controller)` adds a Humanoid Avatar built for that body. Exported prefabs include it too. Fingers, toes, eyes and jaw are not mapped.
+Yes. `figure.AddAnimator(controller)` adds a Humanoid Avatar built for that body (47 bones, all 30 finger bones mapped; finger curves in clips move the fingers). Exported prefabs include it too. Clavicles, toes, eyes and jaw are not mapped.
 
 **Is this MakeHuman in Unity?**
 Humagen uses body and face data converted from MakeHuman CC0 assets, but it is a separate generator written for Unity. You do not need MakeHuman installed, and it does not import MakeHuman files. The clothing, fitting and face solver are Humagen's own code.
@@ -334,7 +336,7 @@ In a game whose source is released under the GPL, yes, for free, including comme
 Tested in the Unity Editor and players on Linux x86-64, and in WebGL (the browser demo). Native binaries for Windows x64 and macOS are included but not yet tested in Unity on those systems. Android and iOS are not supported.
 
 **Can I try it without Unity?**
-Yes, in the web demo at https://papanov.dev/demo/ (desktop browser, about 54 MB on the first visit, Brotli-compressed). Its Copy JSON and Paste JSON buttons work only inside the page. To load your own preset, use the Unity package.
+Yes, in the web demo at https://papanov.dev/demo/ (desktop browser, ~54.1 MB / 51.6 MiB on the first visit, Brotli-compressed, hand-gesture buttons `Relaxed`, `Fist`, `Grip`, `Point`). Its Copy JSON and Paste JSON buttons work only inside the page. To load your own preset, use the Unity package.
 
 **How was it developed?**
 With substantial help from AI coding assistants (OpenAI Codex, Anthropic Claude) for code, native builds, tests, packaging and documentation, under the direction and review of the maintainer.
