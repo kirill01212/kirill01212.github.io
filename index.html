@@ -111,16 +111,16 @@
     </div>
 
     <blockquote class="pull">
-      <p>“Age, jaw width, cheekbones, nose width, eye spacing, lip volume — sixty morph fields in every preset.”</p>
+      <p>“Age, forehead, jaw width, cheekbones, nose width, eye spacing, lip volume — eighty-six face controls in every preset.”</p>
     </blockquote>
 
-    <ul class="faces" aria-label="Four hairstyles">
-      <li><figure><img src="assets/ck-face-crop.webp" width="600" height="540" loading="lazy" alt="Portrait of a generated man with a short crop haircut, wearing a camouflage field shirt."><figcaption><b>Crop</b></figcaption></figure></li>
+    <ul class="faces" aria-label="Four of the fourteen hairstyles">
+      <li><figure><img src="assets/ck-face-side-part.webp" width="600" height="540" loading="lazy" alt="Portrait of a generated man with a short side-parted haircut and stubble, wearing a camouflage field shirt."><figcaption><b>Side part</b></figcaption></figure></li>
       <li><figure><img src="assets/ck-face-quiff.webp" width="600" height="540" loading="lazy" alt="Portrait of a generated red-haired man with a quiff and full beard, wearing a dive top and life vest."><figcaption><b>Quiff</b> · with beard</figcaption></figure></li>
-      <li><figure><img src="assets/ck-face-curls.webp" width="600" height="540" loading="lazy" alt="Portrait of a generated character with short curly hair in a blue everyday top."><figcaption><b>Curls</b></figcaption></figure></li>
-      <li><figure><img src="assets/ck-face-ponytail.webp" width="600" height="540" loading="lazy" alt="Portrait of a generated woman with dark hair tied in a ponytail, wearing a blue everyday top."><figcaption><b>Ponytail</b></figcaption></figure></li>
+      <li><figure><img src="assets/ck-face-tight-coils.webp" width="600" height="540" loading="lazy" alt="Portrait of a generated character with short, tightly coiled dark hair in a blue everyday top."><figcaption><b>Tight coils</b></figcaption></figure></li>
+      <li><figure><img src="assets/ck-face-long-waves.webp" width="600" height="540" loading="lazy" alt="Portrait of a generated woman with long wavy dark hair in a blue everyday top."><figcaption><b>Long waves</b></figcaption></figure></li>
     </ul>
-    <p class="fig-note"><span class="fig-label">Fig. 2</span> Four hairstyles and four beard styles. Face shaping: age, jaw, cheekbones, nose, eye spacing, lips.</p>
+    <p class="fig-note"><span class="fig-label">Fig. 2</span> Four of the fourteen hairstyles; four beard styles. Face shaping: age, head, forehead, brows, eyes, nose, cheeks, lips, jaw, ears.</p>
 
     <!-- R14/R15: prompt → preset → character (one example; more on /humagen/) -->
     <section class="p2c-teaser" id="from-words" aria-labelledby="p2c-title">
@@ -160,7 +160,7 @@
     <ul class="figures" aria-label="Key figures">
       <li><span class="fig-num">1.50–1.95<small> m</small></span><span class="fig-what">height range</span></li>
       <li><span class="fig-num">17–36</span><span class="fig-what">BMI range</span></li>
-      <li><span class="fig-num">60</span><span class="fig-what">face morph fields per preset</span></li>
+      <li><span class="fig-num">86</span><span class="fig-what">face controls per preset</span></li>
       <li><span class="fig-num">19</span><span class="fig-what">fitted garments in 7 sets</span></li>
       <li><span class="fig-num">47</span><span class="fig-what">bones, Humanoid Avatar</span></li>
     </ul>
@@ -171,14 +171,14 @@
         <tbody>
           <tr><th scope="row">Unity</th><td>6000.3 · Built-in Render Pipeline and URP · <span class="muted">HDRP not supported</span></td></tr>
           <tr><th scope="row">Body</th><td>Height 1.50–1.95&nbsp;m · BMI 17–36 · muscle, frame, shoulder width, body blend · anatomical hands &amp; fingers</td></tr>
-          <tr><th scope="row">Face</th><td>Age, jaw width, cheekbones, nose width, eye spacing, lip volume · 60 morph fields per JSON preset (API)</td></tr>
-          <tr><th scope="row">Hair</th><td>4 hairstyles — Crop, Quiff, Curls, Ponytail · 4 beard styles · baked multi-layer hair cards</td></tr>
+          <tr><th scope="row">Face</th><td>86 controls — age, head, forehead, brows, eyes, nose, cheeks, lips, jaw, ears, asymmetry · all stored in the JSON preset</td></tr>
+          <tr><th scope="row">Hair</th><td>14 hairstyles — Crop, Quiff, Curls, Ponytail, Buzz cut, Receding, Side part, Pixie, Bob, Long waves, Curly shag, Tight coils, Top bun, Twin braids · hairline, temples and crown volume · 4 beard styles · baked multi-layer hair cards</td></tr>
           <tr><th scope="row">Wardrobe</th><td>19 garments in 7 sets — Everyday, Field, Dive, Utility, Layered, Thermal, Base (underwear only) · refitted to each body and arm pose</td></tr>
           <tr><th scope="row">Rig</th><td>47-bone Unity Humanoid Avatar (17 body + 30 finger bones) for Mecanim retargeting · procedural hand gestures</td></tr>
           <tr><th scope="row">Editor</th><td>Edit Mode window (Window › Humagen) · Undo/Redo · JSON presets · Prefab (compressed, non-readable by default) and binary FBX export</td></tr>
           <tr><th scope="row">Lighting</th><td>Sun and shadows, point and spot lights, light and reflection probes · Studio preset</td></tr>
-          <tr><th scope="row">Runtime</th><td>Runtime API · procedural hand gestures · deterministic <code>Random(seed)</code></td></tr>
-          <tr><th scope="row">Browser</th><td>WebGL Character Studio — body, face, outfits, hand gestures, random, camera views</td></tr>
+          <tr><th scope="row">Runtime</th><td>Runtime API · procedural hand gestures · deterministic <code>Random(seed)</code> within one version</td></tr>
+          <tr><th scope="row">Browser</th><td>WebGL Character Studio — body, face, 14 hairstyles, outfits, hand gestures, random, camera views</td></tr>
           <tr><th scope="row">Licence</th><td>Free and open source under GPL-3.0 · commercial licence for closed-source games · CC0 data: MakeHuman Community, Poly Haven</td></tr>
           <tr><th scope="row">Limits</th><td>Adult characters only · linear blend skinning, no cloth simulation</td></tr>
         </tbody>
@@ -212,7 +212,7 @@ figure.AddAnimator(controller);</code></pre>
       <div class="demo-text">
         <p class="eyebrow">No install needed</p>
         <h3>Try it in your browser</h3>
-        <p>The Character Studio runs as a WebGL build: shape the body and face, change outfits, switch hand gestures (<code>Relaxed</code>, <code>Fist</code>, <code>Grip</code>, <code>Point</code>), roll a random character and switch camera views.</p>
+        <p>The Character Studio runs as a WebGL build: shape the body and face, try 14 hairstyles, change outfits, switch hand gestures (<code>Relaxed</code>, <code>Fist</code>, <code>Grip</code>, <code>Point</code>), roll a random character and switch camera views.</p>
         <a class="btn btn--ink" href="demo/">Open the web demo <span aria-hidden="true">→</span></a>
         <p class="small">About 54&nbsp;MB to download on the first visit (Brotli-compressed). Runs in desktop and mobile browsers; nothing to install.</p>
       </div>

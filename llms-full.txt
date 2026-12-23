@@ -1,6 +1,6 @@
 # Humagen — Procedural Characters for Unity (full text)
 
-> Humagen (Unity package `com.papanov.humagen`, version 1.3.0, by Papa NOV) is a free, open-source procedural character generator for Unity 6. It creates clothed, rigged adult humanoid characters (measured bodies, detailed faces, hairstyles and clothing fitted to each body) in the Unity Editor or at runtime, with the Built-in Render Pipeline or URP 17.3. Characters are plain JSON presets. 1.3.0 adds anatomical hands and fingers (phalanges, taper to the tip, joint creases and nails) and a 47-bone Humanoid Avatar (17 body + 30 finger bones, 51 joints preserving 1.2.0 joints 0–20) with procedural hand gestures. License: GPL-3.0-only with an additional permission for Unity and platform components; closed-source games need a commercial license from Papa NOV (hello@papanov.dev).
+> Humagen (Unity package `com.papanov.humagen`, version 1.4.0, by Papa NOV) is a free, open-source procedural character generator for Unity 6. It creates clothed, rigged adult humanoid characters (measured bodies, detailed faces, hairstyles and clothing fitted to each body) in the Unity Editor or at runtime, with the Built-in Render Pipeline or URP 17.3. Characters are plain JSON presets. 1.4.0 adds 54 face controls (86 in total, `FaceSpec`), ten hairstyles (14 in total), hairline, temple and crown-volume controls, and a new face base model: saved presets load, but faces look different from 1.3.0 and `CharacterPreset.Random(seed)` returns a different person for the same seed. It has anatomical hands and fingers since 1.3.0 (phalanges, taper to the tip, joint creases and nails) and a 47-bone Humanoid Avatar (17 body + 30 finger bones, 51 joints preserving 1.2.0 joints 0–20) with procedural hand gestures. License: GPL-3.0-only with an additional permission for Unity and platform components; closed-source games need a commercial license from Papa NOV (hello@papanov.dev).
 
 This file is a self-contained summary compiled from the Humagen README, Documentation/QuickStart.md, CHANGELOG.md, the license files in the repository and the product page https://papanov.dev/humagen/. Where they differ, the repository files are authoritative.
 
@@ -26,7 +26,7 @@ Use it as a character creator in the editor, as a random NPC generator in a game
 Features:
 
 - Measured bodies: height 1.50–1.95 m, body mass index (BMI) 17–36, muscle, frame, shoulder width and a blend between the female and male bases. Mass is derived from height and BMI.
-- Faces: a face model with 60 morph fields behind named controls (age, jaw, cheekbones, nose, eyes, lips and more; the product page counts 32 named face controls), skin detail, eyes and eyebrows, 4 hairstyles (Crop, Quiff, Curls, Ponytail) and 4 beard options (Shaved, Stubble, Moustache, Full) on baked multi-layer hair cards (`HairLocks.png` 1024×1024 atlas, compact rigid mesh 40 B/vertex) in both Scene and Portrait detail profiles. A native solver builds the head and joins it to the neck.
+- Faces: a face model with 86 face controls (32 original ones that drive 60 packed morph fields, plus 54 optional fields added in 1.4.0) for age, head shape, forehead, brows, eyes, nose, cheeks, lips, chin, jaw, ears, asymmetry and more; skin detail, eyes and eyebrows, 14 hairstyles (Crop, Quiff, Curls, Ponytail, Buzz cut, Receding, Side part, Pixie, Bob, Long waves, Curly shag, Tight coils, Top bun, Twin braids) with hairline, temple recession and crown volume controls, and 4 beard options (Shaved, Stubble, Moustache, Full) on baked multi-layer hair cards (`HairLocks.png` 1024×1024 atlas, compact rigid mesh 40 B/vertex) in both Scene and Portrait detail profiles. A native solver builds the head and joins it to the neck.
 - Clothing that fits: procedural garment patterns are cut and relaxed on each body — everyday wear, field uniform with plate carrier, thermal base layer, wetsuit, life vest, cap and shoes. 19 garments (18 + `briefs` underwear shorts) and 7 ready outfits. The Base look is underwear only: the upper body is the character's own skin and simple dark underwear shorts with a level hem (`briefs`, slot `Underwear`) are worn automatically whenever no other garment covers the hips. Layers are fitted against the body and each other to avoid clipping; the fit follows the arm pose. The four 2048×4096 clothing textures are BC7 (Standalone) / DXT5 (WebGL) compressed (4× less VRAM: 170.7 → 42.7 MiB) and the runtime skin chart `DermisChart` is 256×256 RGBAHalf (8× smaller).
 - Edit Mode window: Window > Humagen. Edit body, face and outfit, undo/redo, random characters, save and load JSON presets, export.
 - Anatomical hands and fingers: slender fingers with phalanges, taper to the tip, joint creases and nails, 47-bone Unity Humanoid Avatar (17 body + 30 finger bones, 51 joints) and procedural hand gestures through the `Figure` hand-gesture API (`FigureHands.cs`) (`SetHandPose`, `TransitionHandPose`, `SetFingerCurl`, `SetFingerPose`, `AnimateHands` with presets `Relaxed`, `Fist`, `Grip`, `Point`).
@@ -61,10 +61,10 @@ Option A, Unity Package Manager (git URL):
 To pin a version, append a tag, or add the line to `Packages/manifest.json`:
 
 ```json
-"com.papanov.humagen": "https://github.com/kirill01212/humagen.git#v1.3.0"
+"com.papanov.humagen": "https://github.com/kirill01212/humagen.git#v1.4.0"
 ```
 
-The package appears as Humagen under Packages. To get the demo scene, select Humagen in the Package Manager, open the Samples tab and import Demo Studio. The scene is then `Assets/Samples/Humagen/1.3.0/Demo Studio/Studio.unity`.
+The package appears as Humagen under Packages. To get the demo scene, select Humagen in the Package Manager, open the Samples tab and import Demo Studio. The scene is then `Assets/Samples/Humagen/1.4.0/Demo Studio/Studio.unity`.
 
 Option B, .unitypackage: download `Humagen-<version>.unitypackage` from https://github.com/kirill01212/humagen/releases and choose Assets > Import Package > Custom Package.... Import everything. The kit lands in `Assets/PapaNov/Humagen`, the demo scene is `Assets/PapaNov/Humagen/Demo/Studio.unity`.
 
@@ -156,14 +156,14 @@ Detail: Scene (default) reduces hair-card geometry and fitting iterations for gr
 Namespace `PapaNov.Humagen` (assembly `PapaNov.Humagen`); editor export in `PapaNov.Humagen.Editor`.
 
 - `CharacterPreset`: a character as data — `build` (body and face), `outfit` (garment IDs), `detail` (`DetailProfile.Scene` or `DetailProfile.Portrait`).
-- `CharacterPreset.Example(0..3)`: the four demo characters. `CharacterPreset.Random(seed)`: a repeatable random character in one of the dressed looks (same seed, same character; Base is never selected). `CharacterPreset.Outfit(0..6)`: the ready outfits named in `CharacterPreset.Looks` (Everyday, Field, Dive, Utility, Layered, Thermal, Base). `CharacterPreset.BaseLook` (6) is the index of the Base look (underwear only).
+- `CharacterPreset.Example(0..3)`: the four demo characters. `CharacterPreset.Random(seed)`: a repeatable random character in one of the dressed looks (same seed, same character within one package version; Base is never selected). `CharacterPreset.Outfit(0..6)`: the ready outfits named in `CharacterPreset.Looks` (Everyday, Field, Dive, Utility, Layered, Thermal, Base). `CharacterPreset.BaseLook` (6) is the index of the Base look (underwear only).
 - `CharacterPreset.FromJson(json)` / `preset.ToJson()`: load a validated preset, save a preset.
 - `preset.Create(parent)` / `preset.CreatePosed(armLift, parent)`: build a `Figure` synchronously. Arm lift ranges from 0 to 1.
 - `preset.BeginFit(armLift, parent)` returns a `CharacterFit` with `Step()`, `Take()`, `Dispose()`.
 - `preset.TryUpdateFace(figure, previous)`: apply a face-only edit; false means create a replacement.
 - `Figure`: `Root` (root Transform of a normal GameObject hierarchy with skinned meshes), `Joints` (skeleton), `Pose(armLift)` (garment fitting), `AnimateFace(seconds)`, `SetFace(spec)`, `CurrentFace`, `AddAnimator(controller)`, `ApplyBindPose()`, `DescribeHuman()`, `Dispose()`. Hand gestures: `HandIdleMotion`, `GetHandPose(side)`, `SetHandPose(side, preset, blend = 1f)` / `SetHandPose(side, from, to, t)`, `TransitionHandPose(side, target, duration = 0.25f)`, `SetFingerCurl(side, finger, curl, spread = 0f)`, `SetFingerPose(side, finger, pose)`, `ClearFingerOverride(side, finger)`, `ClearFingerOverrides(side)`, `ResetHandPose(side)`, `ResetHands()`, `AnimateHands(deltaTime)`; types `HandSide`, `HandPosePreset`, `FingerId`, `FingerPose`.
 - `Build`: `Height` (m), `Mass` (kg), `Muscle`, `Frame`, `Sex` (body blend), `Face`, `Delta[Measure.X]`; `Build.Random(seed, sexBias)`. `Delta` adjusts single measures (`Shoulders`, `Chest`, `Waist`, `Hips`, `LegFraction`, `ArmLength`, `LegGirth`, `ArmGirth`, `NeckLength`, `NeckWidth`, `Head`, `Hand`, `Foot`) within −0.2…0.2.
-- `FaceSpec`: named face controls driving 60 stored morph fields, `hair` (`HairStyle`), `beard` (`BeardStyle`), `skinRGB`, `hairRGB`, `irisRGB`; `FaceSpec.Generate(FaceSpec.Version, seed)`.
+- `FaceSpec`: 86 face controls (32 original ones driving 60 packed morph fields, 54 optional fields added in 1.4.0 such as `foreheadWidth`, `hairline`, `templeRecession`, `hairVolume`; −1…+1 with 0 as neutral, age 0…1), `hair` (`HairStyle`), `beard` (`BeardStyle`), `skinRGB`, `hairRGB`, `irisRGB`; `FaceSpec.Generate(FaceSpec.Version, seed)`.
 - `Wardrobe`: `Items` lists every garment with its slot and layer (19 items including `briefs`, slot `Underwear`); `Wardrobe.Find("briefs")` returns the underwear shorts; `Wardrobe.Dress(figure, ids)` then `figure.Pose()` re-dresses a figure; `DressExact` omits the automatic thermal item that `Dress` adds under `plate-carrier` or `orange-pfd` when nothing else is worn. Both add plain `briefs` when no other garment covers the hips.
 - `CharacterLighting.Mode = CharacterLightingMode.Scene` (default, uses scene lights and probes) or `CharacterLightingMode.Studio` (fixed portrait light of the demo); also a component, Humagen > Character Lighting.
 - `CharacterExport.ExportPrefab(preset, "Assets/Characters/Hero.prefab", armLift, keepMeshesReadable)` and `CharacterExport.ExportFbx(preset, "Assets/Characters/Hero.fbx")` (editor scripts; `ExportPrefab` compresses meshes and makes them non-readable by default, `ExportFbx` writes binary FBX).
@@ -176,11 +176,13 @@ A preset has three parts. `build` holds `Height` (metres), `Mass` (kg), `Muscle`
 
 Validation by `CharacterPreset.FromJson`: height 1.50–1.95 m, BMI 17–36, frame, muscle and body blend in [0,1], face sliders in [-1,1] except age in [0,1], known garment IDs and one garment per slot. An invalid preset throws an exception that names the problem and is never built into a broken mesh. Field names must match exactly: an unknown key is ignored and a missing one becomes 0, so start from a saved preset.
 
+Presets saved by 1.3.0 or earlier load in 1.4.0: body, outfit and all saved values are kept, and the 54 new face fields start at 0. The face looks different, because 1.4.0 builds every face from a new base model. `CharacterPreset.Random(seed)`, `Build.Random` and `FaceSpec.Generate` return a different person than 1.3.0 did for the same seed; save the preset JSON to keep a character across versions.
+
 Version 1.0.1 renamed the face base-shape fields `caucasian`/`asian` to `european`/`eastAsian`. Old keys are still accepted by `CharacterPreset.FromJson`, `Build.Parse` and `FaceSpec.Load`; saved JSON always uses the new names. JSON read directly with `JsonUtility.FromJson` is not converted.
 
 Garment IDs used in the examples: `shore-tee`, `shore-long`, `cargo-shorts`, `deck-shoes`, `wood-coat`, `wood-pants`, `plate-carrier`, `dive-full`, `orange-pfd`, `thermal-base`. `Wardrobe.Items` lists all of them.
 
-The three presets below were written by an AI coding assistant from one-sentence requests and are shown with their renders on https://papanov.dev/humagen/. `hair`: 0 Crop, 1 Quiff, 2 Curls, 3 Ponytail. `beard`: 0 Shaved, 1 Stubble, 2 Moustache, 3 Full. Colours are 0xRRGGBB written as integers.
+The three presets below were written by an AI coding assistant from one-sentence requests and are shown with their renders on https://papanov.dev/humagen/. `hair`: 0 Crop, 1 Quiff, 2 Curls, 3 Ponytail, 4 BuzzCut, 5 Receding, 6 SidePart, 7 Pixie, 8 Bob, 9 LongWaves, 10 CurlyShag, 11 TightCoils, 12 TopBun, 13 TwinBraids. `beard`: 0 Shaved, 1 Stubble, 2 Moustache, 3 Full. Colours are 0xRRGGBB written as integers.
 
 "An old fisherman in his late sixties: weathered face, short grey hair and a full grey beard, a bit heavy. Long-sleeve top, cargo shorts and an orange life jacket."
 
@@ -270,7 +272,7 @@ figure.AddAnimator(humanoidController);
 
 ## Export
 
-- Export > Prefab… (or `CharacterExport.ExportPrefab(preset, path, armLift, keepMeshesReadable)`): a prefab with an Animator and Humanoid Avatar; meshes, materials, generated textures and the Avatar are stored in `<name> Data.asset` next to it. Keeps the full Humagen shading and needs no runtime fitting. A Scene detail character takes about 10–21 MB, Portrait about 12–26 MB. Since 1.2.0 meshes are compressed and non-readable by default; Export > Prefab (readable meshes)… or `keepMeshesReadable: true` keeps them readable.
+- Export > Prefab… (or `CharacterExport.ExportPrefab(preset, path, armLift, keepMeshesReadable)`): a prefab with an Animator and Humanoid Avatar; meshes, materials, generated textures and the Avatar are stored in `<name> Data.asset` next to it. Keeps the full Humagen shading and needs no runtime fitting. A Scene detail character takes about 8–21 MB, Portrait about 10–25 MB. Since 1.2.0 meshes are compressed and non-readable by default; Export > Prefab (readable meshes)… or `keepMeshesReadable: true` keeps them readable.
 - Export > FBX… (or `CharacterExport.ExportFbx`): needs `com.unity.formats.fbx` 5.0 or later (tested with 5.1.7). Stores skinned meshes, the skeleton, vertex colours and material slots in the bind T-pose; the imported FBX uses default materials. Use the prefab for Humagen shading in Unity and the FBX for other tools. Since 1.2.0 `ExportFbx` writes binary FBX (~7× smaller than ASCII).
 
 ## Lighting
@@ -282,10 +284,11 @@ Two presets, both in Built-in and URP with the same materials. Scene (default): 
 - Desktop testing was done on Linux x86-64. Windows and macOS native solvers are built and checked by symbol and digest but have not been run in Unity on those systems.
 - WebGL has no background threads: fitting runs on the main thread, so the page pauses briefly during a refit. Copy/Paste JSON in the browser uses an in-page buffer.
 - Clothing follows the skeleton through linear skinning; deep knee bends and large neck turns show skinning creases.
-- FBX export does not carry the kit's own shading. Exported prefabs are about 10–21 MB (Scene detail) or 12–26 MB (Portrait).
+- FBX export does not carry the kit's own shading. Exported prefabs are about 8–21 MB (Scene detail) or 10–25 MB (Portrait).
 
-## What changed in 1.1.0–1.3.0
+## What changed in 1.1.0–1.4.0
 
+- 1.4.0: 54 new face controls in 14 groups (86 in total; 40 of the new ones are sampled by the random generators, 14 are manual), grouped Face tab with six quick controls in Window > Humagen and the Demo Studio, ten new hairstyles (`HairStyle` 4–13), `hairline`, `templeRecession` and `hairVolume` for every hairstyle, a new face base model (saved presets load, faces look different), different people from `Random(seed)`, fitted garments reused for head-only edits; `Humagen-1.4.0.unitypackage` (~98.4 MiB), WebGL demo ~54.1 MB / 51.6 MiB. Known limitations: extreme combinations of forehead, temple and face shape controls can leave a hollow of about 1.5 mm at the side of the upper forehead; on some heads single locks touch or pass through the ear, most visibly with Ponytail.
 - 1.3.0: anatomical fingers with 0 extra triangles, 30 finger bones Humanoid / 51 joints, `Figure` hand-gesture API (`FigureHands.cs`), hand-gesture buttons in Demo Studio, fixed hand skin tone and wrist seam, `Humagen-1.3.0.unitypackage` (~97.72 MiB), WebGL demo ~54.1 MB / 51.56 MiB.
 - 1.2.0: hair and beard on baked multi-layer hair cards (`HairLocks.png` 1024×1024 atlas) in both Scene and Portrait profiles, with a compact rigid mesh (40 B/vertex, 10–40× less head mesh memory, 3–10× faster head build) and Hashed Alpha fallback when MSAA is off; compressed 2048×4096 clothing textures (BC7/DXT5, 4× less VRAM); smaller `DermisChart` (256×256 RGBAHalf, 8× smaller); compressed, non-readable prefab exports by default with `keepMeshesReadable` / Export > Prefab (readable meshes)… option; binary FBX (~7× smaller); compressed Brotli WebGL demo (~54 MB, single data file).
 - 1.1.0: Base look is underwear only (upper body is skin, `briefs` shorts with a level hem, slot `Underwear`, worn automatically when no garment covers the hips); `CharacterPreset.Random(seed)` picks only dressed looks; `CharacterPreset.BaseLook` is the Base look index.
@@ -318,7 +321,7 @@ No. A character is a JSON preset with three parts: build (body and face), outfit
 No. The kit runs entirely locally, uses no AI service or model at runtime and makes no network requests. The assistant in the examples is an ordinary AI coding assistant that writes the JSON.
 
 **Can I generate random NPCs at runtime?**
-Yes. `CharacterPreset.Random(seed)` returns a repeatable random character with body, face, hairstyle and outfit. `preset.Create(parent)`, or staged fitting with `BeginFit`, builds it in a player build.
+Yes. `CharacterPreset.Random(seed)` returns a random character with body, face, hairstyle and outfit, repeatable within one package version. `preset.Create(parent)`, or staged fitting with `BeginFit`, builds it in a player build.
 
 **Can the characters play Mecanim (Humanoid) animations?**
 Yes. `figure.AddAnimator(controller)` adds a Humanoid Avatar built for that body (47 bones, all 30 finger bones mapped; finger curves in clips move the fingers). Exported prefabs include it too. Clavicles, toes, eyes and jaw are not mapped.

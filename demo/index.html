@@ -48,16 +48,16 @@
         var stage = document.querySelector("#stage");
         var config = {
           arguments: [],
-          dataUrl: "Build/web.data.unityweb",
-          frameworkUrl: "Build/web.framework.js.unityweb",
-          codeUrl: "Build/web.wasm.unityweb",
+          dataUrl: "Build/web.data.unityweb?v=1.4.0",
+          frameworkUrl: "Build/web.framework.js.unityweb?v=1.4.0",
+          codeUrl: "Build/web.wasm.unityweb?v=1.4.0",
           streamingAssetsUrl: "StreamingAssets",
           companyName: "Papa NOV",
           productName: "Humagen",
-          productVersion: "1.3.0",
+          productVersion: "1.4.0",
         };
         var script = document.createElement("script");
-        script.src = "Build/web.loader.js";
+        script.src = "Build/web.loader.js?v=1.4.0";
         script.onload = function () {
           createUnityInstance(canvas, config, function (progress) {
             fill.style.width = (100 * Math.min(1, progress)) + "%";
