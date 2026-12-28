@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-    <title>Humagen · Procedural Characters for Unity — web demo</title>
+    <title>Humagen 1.5.0 preview · Character Studio for Unity</title>
     <link rel="icon" href="data:,">
     <style>
       html, body { margin: 0; height: 100%; overflow: hidden; background: #192124; }
@@ -28,16 +28,16 @@
   <body>
     <canvas id="unity-canvas" tabindex="-1"></canvas>
     <div id="loading">
-      <div id="title">Loading the character editor…</div>
+      <div id="title">Loading Humagen 1.5.0 preview…</div>
       <div id="bar"><div id="fill"></div></div>
-      <div id="stage">Downloading about 54 MB on the first visit</div>
-      <div id="hint">The first start builds four characters; this takes a few seconds.</div>
+      <div id="stage">Downloading about 54.3 MB on the first visit</div>
+      <div id="hint">Studio builds four characters on startup. For best results use a desktop browser with WebGL 2.</div>
       <a href="../">Back to the project page</a>
     </div>
     <details id="note" class="hidden"><summary>ⓘ Web version: limitations</summary>
       The face solver is compiled to WebAssembly from the same source as the native plug-in.
-      The browser has no background threads here: clothing is refitted on the main thread, so the
-      interface pauses briefly while it recalculates. Copy JSON / Paste JSON work only inside this page,
+      This preview fits characters on the main thread. Some steps and the first movement can pause
+      rendering. Copy JSON / Paste JSON work only inside this page,
       without the system clipboard. Rotate by dragging in the scene or with the Rotation slider.
       · <a href="../">Home</a></details>
     <script>
@@ -48,16 +48,16 @@
         var stage = document.querySelector("#stage");
         var config = {
           arguments: [],
-          dataUrl: "Build/web.data.unityweb?v=1.4.0",
-          frameworkUrl: "Build/web.framework.js.unityweb?v=1.4.0",
-          codeUrl: "Build/web.wasm.unityweb?v=1.4.0",
+          dataUrl: "Build/web.data.unityweb?v=1.5.0-91b2ba8bdbf2792f",
+          frameworkUrl: "Build/web.framework.js.unityweb?v=1.5.0-91b2ba8bdbf2792f",
+          codeUrl: "Build/web.wasm.unityweb?v=1.5.0-91b2ba8bdbf2792f",
           streamingAssetsUrl: "StreamingAssets",
           companyName: "Papa NOV",
           productName: "Humagen",
-          productVersion: "1.4.0",
+          productVersion: "1.5.0",
         };
         var script = document.createElement("script");
-        script.src = "Build/web.loader.js?v=1.4.0";
+        script.src = "Build/web.loader.js?v=1.5.0-91b2ba8bdbf2792f";
         script.onload = function () {
           createUnityInstance(canvas, config, function (progress) {
             fill.style.width = (100 * Math.min(1, progress)) + "%";
