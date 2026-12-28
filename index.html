@@ -88,10 +88,10 @@
       <div>
         <p class="eyebrow">Chapter 01 · Products</p>
         <h2 id="ck-title">Humagen</h2>
-        <p class="deck">Procedural Characters for Unity — clothed adult characters from height and BMI, in the Unity Editor or at runtime. Try <b>Curl</b> and <b>Pull-up</b> in the <a href="humagen/#motion">1.5.0 preview</a> to see how shoulders, arms and sleeves move.</p>
+        <p class="deck">Procedural Characters for Unity — clothed adult characters from height and BMI, in the Unity Editor or at runtime. Try <b>Curl</b> and <b>Pull-up</b> in <a href="humagen/#motion">Humagen 1.5.0</a> to see how shoulders, arms and sleeves move.</p>
         <p class="meta">Free &amp; open source (GPL-3.0) · Unity 6000.3 · Built-in &amp; URP</p>
         <div class="btn-row">
-          <a class="btn btn--ink" href="demo/">Try in browser <span class="btn-note">1.5.0 preview · ~54.3&nbsp;MB</span></a>
+          <a class="btn btn--ink" href="demo/">Try in browser <span class="btn-note">1.5.0 · ~54.3&nbsp;MB</span></a>
           <a class="btn btn--line" href="https://github.com/kirill01212/humagen">GitHub</a>
           <a class="btn btn--line" href="#install">Install</a>
         </div>
@@ -192,10 +192,11 @@
         </figure>
         <h3 class="side-title">Install</h3>
         <ol class="steps">
-          <li>In Unity 6000.3.29f1, open <b>Window › Package Management › Package Manager</b>. Use one installation method per project.</li>
-          <li>For the local preview, choose <b>Install package from disk…</b> and select <code>upm/package.json</code>. For Git, choose <b>Install package from git URL…</b> and enter <code class="url">https://github.com/kirill01212/humagen.git</code>. Append <code>#v1.5.0</code> only once the tag is available. Check the version and import <b>Humagen › Samples › Demo Studio</b>.</li>
-          <li>Alternatively, use <b>Assets › Import Package › Custom Package…</b> to import all of <code class="url">Humagen-1.5.0.unitypackage</code> (preview ~103.3&nbsp;MB). Check <a href="https://github.com/kirill01212/humagen/releases">GitHub releases</a> for published versions.</li>
+          <li>Use Unity 6000.3.29f1 and choose one installation method per project.</li>
+          <li>For Git, open <b>Window › Package Management › Package Manager</b>. Choose <b>+ › Install package from git URL…</b> and enter <code class="url">https://github.com/kirill01212/humagen.git#v1.5.0</code>. Select <b>Humagen › Samples</b> and import <b>Demo Studio</b>.</li>
+          <li>Alternatively, download <code class="url">Humagen-1.5.0.unitypackage</code> (~103.3&nbsp;MB) from the <a href="https://github.com/kirill01212/humagen/releases/tag/v1.5.0">Humagen 1.5.0 release</a>. Choose <b>Assets › Import Package › Custom Package…</b> and import everything.</li>
         </ol>
+        <p class="small"><a href="https://github.com/kirill01212/humagen/tree/v1.5.0">Humagen 1.5.0 source code</a> includes the <a href="https://github.com/kirill01212/humagen/tree/v1.5.0/Native~">native face solver</a> and its <a href="https://github.com/kirill01212/humagen/blob/v1.5.0/Native~/README.md">build instructions</a>.</p>
         <p class="small">Open <b>Studio.unity</b> under <b>Assets › Samples › Humagen › 1.5.0 › Demo Studio</b> for UPM or <b>Assets › PapaNov › Humagen › Demo</b> for the archive. Press Play. Before upgrading, save your preset JSON. Update scripts and plug-ins together, restart Unity and reimport the UPM sample if you use it. Re-export prefabs for the new arm corrections.</p>
         <pre class="code" tabindex="0" aria-label="Illustrative code sample"><code><span class="c">// illustrative</span>
 var preset = CharacterPreset.Random(42);
@@ -216,7 +217,7 @@ figure.AddAnimator(controller);</code></pre>
         <h3>Try it in your browser</h3>
         <p>Select a character and choose <b>Curl</b> or <b>Pull-up</b> below the hand gestures. Use <b>Pause</b> or drag <b>Cycle</b> to hold a pose. Drag the character to rotate. Choose <b>Play</b> to resume or <b>Still</b> to restore <b>Arm lift</b> and the previous gesture.</p>
         <a class="btn btn--ink" href="demo/">Open the web demo <span aria-hidden="true">→</span></a>
-        <p class="small">1.5.0 preview · about 54.3&nbsp;MB on the first visit (Brotli). Use a desktop browser with WebGL 2. Landscape gives you a full view of the movements. In narrow portrait windows, controls partly cover the figure. Rendering may pause during fitting or when you start or stop an exercise. <a href="demo/third-party-notices.txt">Third-party notices</a></p>
+        <p class="small">Studio 1.5.0 · about 54.3&nbsp;MB on the first visit (Brotli). Use a desktop browser with WebGL 2. Landscape gives you a full view of the movements. In narrow portrait windows, controls partly cover the figure. Rendering may pause during fitting or when you start or stop an exercise. <a href="demo/third-party-notices.txt">Third-party notices</a> · <a href="https://github.com/kirill01212/humagen/tree/v1.5.0">Humagen 1.5.0 source code</a></p>
       </div>
     </div>
   </section>
