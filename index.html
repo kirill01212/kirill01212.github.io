@@ -193,10 +193,10 @@
         <h3 class="side-title">Install</h3>
         <ol class="steps">
           <li>In Unity 6000.3.29f1, open <b>Window › Package Management › Package Manager</b>. Use one installation method per project.</li>
-          <li>For a local preview, choose <b>Install package from disk…</b> and select <code>package.json</code>. For Git, choose <b>Install package from git URL…</b> and enter <code class="url">https://github.com/kirill01212/humagen.git</code>. Append <code>#v1.5.0</code> only once the tag is available. Check the version and import <b>Humagen › Samples › Demo Studio</b>.</li>
+          <li>For the local preview, choose <b>Install package from disk…</b> and select <code>upm/package.json</code>. For Git, choose <b>Install package from git URL…</b> and enter <code class="url">https://github.com/kirill01212/humagen.git</code>. Append <code>#v1.5.0</code> only once the tag is available. Check the version and import <b>Humagen › Samples › Demo Studio</b>.</li>
           <li>Alternatively, use <b>Assets › Import Package › Custom Package…</b> to import all of <code class="url">Humagen-1.5.0.unitypackage</code> (preview ~103.3&nbsp;MB). Check <a href="https://github.com/kirill01212/humagen/releases">GitHub releases</a> for published versions.</li>
         </ol>
-        <p class="small">Open <b>Studio.unity</b> in the imported sample or under <b>Assets › PapaNov › Humagen › Demo</b> for the archive. Press Play. When upgrading, save your preset JSON, update scripts and plug-ins together and restart Unity.</p>
+        <p class="small">Open <b>Studio.unity</b> under <b>Assets › Samples › Humagen › 1.5.0 › Demo Studio</b> for UPM or <b>Assets › PapaNov › Humagen › Demo</b> for the archive. Press Play. Before upgrading, save your preset JSON. Update scripts and plug-ins together, restart Unity and reimport the UPM sample if you use it. Re-export prefabs for the new arm corrections.</p>
         <pre class="code" tabindex="0" aria-label="Illustrative code sample"><code><span class="c">// illustrative</span>
 var preset = CharacterPreset.Random(42);
 var figure = preset.Create(transform);
@@ -216,7 +216,7 @@ figure.AddAnimator(controller);</code></pre>
         <h3>Try it in your browser</h3>
         <p>Select a character and choose <b>Curl</b> or <b>Pull-up</b> below the hand gestures. Use <b>Pause</b> or drag <b>Cycle</b> to hold a pose. Drag the character to rotate. Choose <b>Play</b> to resume or <b>Still</b> to restore <b>Arm lift</b> and the previous gesture.</p>
         <a class="btn btn--ink" href="demo/">Open the web demo <span aria-hidden="true">→</span></a>
-        <p class="small">1.5.0 preview · about 54.3&nbsp;MB on the first visit (Brotli). Use a desktop browser with WebGL 2. Fitting and the first movement can pause rendering.</p>
+        <p class="small">1.5.0 preview · about 54.3&nbsp;MB on the first visit (Brotli). Use a desktop browser with WebGL 2. Landscape gives you a full view of the movements. In narrow portrait windows, controls partly cover the figure. Rendering may pause during fitting or when you start or stop an exercise. <a href="demo/third-party-notices.txt">Third-party notices</a></p>
       </div>
     </div>
   </section>

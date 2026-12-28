@@ -9,7 +9,8 @@ This file is a self-contained summary compiled from the Humagen README, Document
 - [Product page](https://papanov.dev/humagen/): examples of AI-written presets with renders, FAQ
 - [Arm and shoulder movement](https://papanov.dev/humagen/#motion) in the 1.5.0 preview
 - [Installation](https://papanov.dev/#install)
-- [Browser demo](https://papanov.dev/demo/): WebGL 2 Character Studio 1.5.0 preview, ~54.3 MB (51.8 MiB) on the first visit (Brotli-compressed with decompression fallback, hand-gesture buttons `Relaxed`, `Fist`, `Grip`, `Point`)
+- [Browser demo](https://papanov.dev/demo/): WebGL 2 Character Studio 1.5.0 preview, ~54.3 MB (51.8 MiB) on the first visit (Brotli-compressed with decompression fallback, hand-gesture buttons `Relaxed`, `Fist`, `Grip`, `Point`). The four player files total 54,285,253 bytes.
+- [Web demo third-party notices](https://papanov.dev/demo/third-party-notices.txt) for Emscripten, compiler libraries, Brotli and Humagen assets.
 - [GitHub repository](https://github.com/kirill01212/humagen)
 - [README](https://raw.githubusercontent.com/kirill01212/humagen/main/README.md)
 - [Documentation/QuickStart.md](https://raw.githubusercontent.com/kirill01212/humagen/main/Documentation/QuickStart.md)
@@ -52,7 +53,7 @@ Use cases named in the README: random NPCs and crowds from a seed; a character c
 
 ## Installation
 
-Use one installation method per project. For a local UPM preview, choose Install package from disk... and select the package’s `package.json`. Check the version and import Demo Studio as below.
+Use one installation method per project. For a local UPM preview, choose Install package from disk... and select `upm/package.json`. Check the version and import Demo Studio as below.
 
 Option A, Unity Package Manager (git URL):
 
@@ -68,11 +69,11 @@ To pin a version, append a published tag to the URL. Once the 1.5.0 tag is avail
 
 The package appears as Humagen under Packages. To get the demo scene, select Humagen in the Package Manager, open the Samples tab and import Demo Studio. For 1.5.0 the scene path is `Assets/Samples/Humagen/1.5.0/Demo Studio/Studio.unity`.
 
-Option B, .unitypackage: download `Humagen-<version>.unitypackage` from https://github.com/kirill01212/humagen/releases and choose Assets > Import Package > Custom Package.... For 1.5.0, look for `Humagen-1.5.0.unitypackage` once published (preview archive 103,344,305 bytes, ~103.3 MB / 98.6 MiB). Import everything. The kit lands in `Assets/PapaNov/Humagen`, the demo scene is `Assets/PapaNov/Humagen/Demo/Studio.unity`.
+Option B, .unitypackage: download `Humagen-<version>.unitypackage` from https://github.com/kirill01212/humagen/releases and choose Assets > Import Package > Custom Package… For 1.5.0, look for `Humagen-1.5.0.unitypackage` once published (preview archive 103,340,765 bytes, ~103.3 MB / 98.6 MiB). Import everything. The kit lands in `Assets/PapaNov/Humagen`, the demo scene is `Assets/PapaNov/Humagen/Demo/Studio.unity`.
 
 Option C, OpenUPM: check the available versions of `com.papanov.humagen` (https://openupm.com/packages/com.papanov.humagen/); with openupm-cli: `openupm add com.papanov.humagen`.
 
-Save preset JSON before upgrading. Update scripts and native plug-ins together and restart Unity. The 1.5.0 preview keeps preset values from 1.4.0, including face and hair options. Check sleeve fit and re-export prefabs for the new shapes.
+Save preset JSON before upgrading. Update scripts and native plug-ins together and restart Unity. If you use UPM, import the updated Demo Studio sample. The 1.5.0 preview keeps preset values from 1.4.0, including face and hair options. Check sleeve fit and re-export prefabs for the new shapes.
 
 If your scripts use assembly definitions, reference `PapaNov.Humagen`.
 
@@ -290,14 +291,14 @@ Two presets, both in Built-in and URP with the same materials. Scene (default): 
 ## Limitations
 
 - Desktop testing for the preview was done on Linux x86-64. Windows and macOS native solvers are built and checked by symbol and digest but have not been run in Unity on those systems.
-- In this WebGL build fitting and the first movement can pause rendering. Copy/Paste JSON in the browser uses an in-page buffer.
+- WebGL rendering may pause during fitting or when you start or stop an exercise. Copy/Paste JSON in the browser uses an in-page buffer.
 - Inspect deep bends for creases and sleeve intersections.
-- In this preview, two muscular male Base figures at 1.95 m with shoulder adjustment +0.2 can lose both shoulder slope corrections (BMI 17 with minimum frame and BMI 36 with maximum frame).
+- Use landscape for a full view of the movements. In narrow portrait windows, controls partly cover the figure.
 - FBX export does not carry the kit's own shading. In 1.4.0 exported prefabs are about 8–21 MB (Scene detail) or 10–25 MB (Portrait).
 
 ## What changed in 1.1.0–1.5.0
 
-- 1.5.0 preview — Curl and Pull-up, shoulder and sleeve corrections, revised hand contact and staged arm fitting.
+- 1.5.0 preview — Curl and Pull-up, shoulder and sleeve corrections, revised hand contact and staged arm fitting. Both shoulder slope corrections now work on the two tall, muscular Base builds at BMI 17 and 36.
 - 1.4.0: 54 new face controls in 14 groups (86 in total; 40 of the new ones are sampled by the random generators, 14 are manual), grouped Face tab with six quick controls in Window > Humagen and the Demo Studio, ten new hairstyles (`HairStyle` 4–13), `hairline`, `templeRecession` and `hairVolume` for every hairstyle, a new face base model (saved presets load, faces look different), different people from `Random(seed)`, fitted garments reused for head-only edits; `Humagen-1.4.0.unitypackage` (~98.4 MiB), WebGL demo ~54.3 MB / 51.8 MiB. Known limitations: extreme combinations of forehead, temple and face shape controls can leave a hollow of about 1.5 mm at the side of the upper forehead; on some heads single locks touch or pass through the ear, most visibly with Ponytail.
 - 1.3.0: anatomical fingers with 0 extra triangles, 30 finger bones Humanoid / 51 joints, `Figure` hand-gesture API (`FigureHands.cs`), hand-gesture buttons in Demo Studio, fixed hand skin tone and wrist seam, `Humagen-1.3.0.unitypackage` (~97.72 MiB), WebGL demo ~54.3 MB / 51.56 MiB.
 - 1.2.0: hair and beard on baked multi-layer hair cards (`HairLocks.png` 1024×1024 atlas) in both Scene and Portrait profiles, with a compact rigid mesh (40 B/vertex, 10–40× less head mesh memory, 3–10× faster head build) and Hashed Alpha fallback when MSAA is off; compressed 2048×4096 clothing textures (BC7/DXT5, 4× less VRAM); smaller `DermisChart` (256×256 RGBAHalf, 8× smaller); compressed, non-readable prefab exports by default with `keepMeshesReadable` / Export > Prefab (readable meshes)… option; binary FBX (~7× smaller); compressed Brotli WebGL demo (~54 MB, single data file).

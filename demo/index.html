@@ -36,10 +36,11 @@
     </div>
     <details id="note" class="hidden"><summary>ⓘ Web version: limitations</summary>
       The face solver is compiled to WebAssembly from the same source as the native plug-in.
-      This preview fits characters on the main thread. Some steps and the first movement can pause
-      rendering. Copy JSON / Paste JSON work only inside this page,
+      Fitting runs on the main thread. Rendering may pause during fitting or when you start
+      or stop an exercise. Use landscape for a full view. In narrow portrait windows, controls partly cover
+      the figure. Copy JSON / Paste JSON work only inside this page,
       without the system clipboard. Rotate by dragging in the scene or with the Rotation slider.
-      · <a href="../">Home</a></details>
+      · <a href="../">Home</a> · <a href="third-party-notices.txt">Third-party notices</a></details>
     <script>
       window.studioTiming = { start: performance.now() };
       (function () {
@@ -48,16 +49,16 @@
         var stage = document.querySelector("#stage");
         var config = {
           arguments: [],
-          dataUrl: "Build/web.data.unityweb?v=1.5.0-91b2ba8bdbf2792f",
-          frameworkUrl: "Build/web.framework.js.unityweb?v=1.5.0-91b2ba8bdbf2792f",
-          codeUrl: "Build/web.wasm.unityweb?v=1.5.0-91b2ba8bdbf2792f",
+          dataUrl: "Build/web.data.unityweb?v=1.5.0-f06bff69171f9bee",
+          frameworkUrl: "Build/web.framework.js.unityweb?v=1.5.0-f06bff69171f9bee",
+          codeUrl: "Build/web.wasm.unityweb?v=1.5.0-f06bff69171f9bee",
           streamingAssetsUrl: "StreamingAssets",
           companyName: "Papa NOV",
           productName: "Humagen",
           productVersion: "1.5.0",
         };
         var script = document.createElement("script");
-        script.src = "Build/web.loader.js?v=1.5.0-91b2ba8bdbf2792f";
+        script.src = "Build/web.loader.js?v=1.5.0-f06bff69171f9bee";
         script.onload = function () {
           createUnityInstance(canvas, config, function (progress) {
             fill.style.width = (100 * Math.min(1, progress)) + "%";
